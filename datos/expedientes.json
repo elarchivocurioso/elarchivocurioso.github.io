@@ -13463,6 +13463,39 @@
       "fecha": "2026-11-28T17:00",
       "num": "S254",
       "titulo_seo": "Mario Segale, el casero de Nintendo en Tukwila (1981) que dio nombre a Mario"
+    },
+    {
+      "youtube": "FTFSbxpKIeM",
+      "tipo": "short",
+      "titulo": "EXPERIMENTO RUSO DEL SUEÑO: ¿pasó de verdad?",
+      "epoca": "años 40 (lo que dice la historia) - 2010 (cuando se escribió)",
+      "lugar": "internet (la historia dice Unión Soviética)",
+      "tematica": "paranormal",
+      "resumen": "Dicen que en los años cuarenta, los soviéticos hicieron un experimento prohibido.",
+      "curiosidades": [
+        "**Fuente que no es Wikipedia (Lead Stories, Christiana Dillard, «Fact Check: 'Russian Sleep Experiment' Was NOT Real Event», 25/1/2022):**",
+        "El «experimento» es un creepypasta, «not based on a historical account»; «there is no legitimate record of the Russian Sleep Experiment».",
+        "Parece que salió en un foro en 2009 y llegó a la Creepypasta Wiki en 2010, subido por un usuario llamado Orange Soda.",
+        "El 1/2/2020 se volvió a compartir en Facebook, situado «in the late 1940s» en la Unión Soviética.",
+        "La imagen que lo acompaña es «Spazm», un muñeco de Halloween con camisa de fuerza."
+      ],
+      "fuentes": [
+        {
+          "titulo": "Lead Stories (2022)",
+          "url": "https://leadstories.com/hoax-alert/2022/01/fact-check-russian-sleep-experiment-was-not-real-event.html"
+        },
+        {
+          "titulo": "Wikipedia (inglés), «Russian Sleep Experiment»",
+          "url": "https://en.wikipedia.org/wiki/Russian_Sleep_Experiment"
+        }
+      ],
+      "etiquetas": [
+        "Siglo XXI",
+        "Creepypasta",
+        "Leyendas de internet"
+      ],
+      "fecha": "2026-11-29T13:00",
+      "num": "S256"
     }
   ]
 }
