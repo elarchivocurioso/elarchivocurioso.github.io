@@ -13529,6 +13529,52 @@
       ],
       "fecha": "2026-11-30T17:00",
       "num": "S257"
+    },
+    {
+      "youtube": "GSOkjikTZ6g",
+      "tipo": "video",
+      "titulo": "Alexander Selkirk: el marinero que pidió quedarse solo en una isla (y lo dejaron)",
+      "epoca": "1676 - 1721 (sobre todo 1704 - 1709)",
+      "lugar": "Lower Largo (Escocia); isla Más a Tierra, hoy Robinson Crusoe (archipiélago Juan Fernández, Chile)",
+      "tematica": "mitos",
+      "mapa": [
+        56.214,
+        -2.941
+      ],
+      "miniatura": "Identidad/Miniaturas/miniatura-A030-selkirk-robinson-real.png",
+      "resumen": "Pidió que lo dejaran solo en una isla desierta del Pacífico. Su capitán le dijo que sí. Y estuvo allí más de cuatro años.",
+      "curiosidades": [
+        "**Britannica, «Alexander Selkirk»** (leída en el navegador):",
+        "Nació en 1676 en Largo (Fife) y era hijo de un zapatero.",
+        "En 1703 era «sailing master» en una expedición corsaria.",
+        "En septiembre de 1704, «after a quarrel with his captain», lo dejaron «at his own request» en Más a Tierra.",
+        "Estuvo solo hasta febrero de 1709, cuando lo recogió el barco de Woodes Rogers."
+      ],
+      "fuentes": [
+        {
+          "titulo": "Wikipedia (inglés), «Alexander Selkirk»",
+          "url": "https://en.wikipedia.org/wiki/Alexander_Selkirk"
+        },
+        {
+          "titulo": "Britannica, «Alexander Selkirk»",
+          "url": "https://www.britannica.com/biography/Alexander-Selkirk"
+        },
+        {
+          "titulo": "ScienceDaily (2008), sobre la excavación",
+          "url": "https://www.sciencedaily.com/releases/2008/10/081029105803.htm"
+        },
+        {
+          "titulo": "Wikipedia (inglés), «Robinson Crusoe Island»",
+          "url": "https://en.wikipedia.org/wiki/Robinson_Crusoe_Island"
+        }
+      ],
+      "etiquetas": [
+        "Siglo XVII",
+        "Robinson Crusoe",
+        "Daniel Defoe"
+      ],
+      "fecha": "2026-11-30T20:00",
+      "num": "A030"
     }
   ]
 }
