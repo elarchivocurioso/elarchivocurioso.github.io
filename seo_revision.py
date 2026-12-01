@@ -89,7 +89,10 @@ def revisar_local(errores: list[str], avisos: list[str]) -> int:
     for p in paginas:
         ruta = p.relative_to(WEB).as_posix()
         h = Pagina()
-        h.feed(p.read_text(encoding="utf-8", errors="replace"))
+        html = p.read_text(encoding="utf-8", errors="replace")
+        if 'http-equiv="refresh"' in html:   # redirección de una etiqueta vieja (TEMAS_MOVIDOS en web.py)
+            continue
+        h.feed(html)
         t = re.sub(r"\s+", " ", h.title).strip()
         titulos.setdefault(t, []).append(ruta)
         if not t:
