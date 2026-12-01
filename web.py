@@ -1809,7 +1809,7 @@ def formulario_tally(src: str, alto: int, titulo: str) -> str:
             '<small>El formulario es de Tally (tally.so). Al abrirlo se conecta con Tally, que guarda lo que envíes según su '
             '<a href="https://tally.so/help/privacy-policy" target="_blank" rel="noopener">política de privacidad</a>. '
             'Lo que mandes se usa solo para leerlo y, si se aprueba, publicarlo; puedes pedir que se borre. '
-            'Más información en la <a href="/privacidad.html">política de privacidad</a>.</small></div>')
+            f'Más información en la <a href="{URL}/privacidad.html">política de privacidad</a>.</small></div>')
 
 
 CARGAR_JS = """<script>
