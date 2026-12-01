@@ -1266,7 +1266,7 @@ TEMAS_CON_PAGINA: set[str] = set()   # lo fija generar(): etiquetas con página 
 
 def pagina(titulo: str, cuerpo: str, canal: dict, raiz: str = "", descripcion: str = "", extra: str = "",
            ruta: str = "", imagen: str = "compartir.png", tipo_og: str = "website", jsonld=None,
-           folio: str = "") -> str:
+           folio: str = "", indexar: bool = True) -> str:
     texto = (descripcion or canal["lema"]).strip()
     if len(texto) > 158:   # Google corta hacia los 155-160 caracteres: mejor cortar nosotros, en una palabra
         texto = texto[:155].rsplit(" ", 1)[0].rstrip(",.;:") + "…"
@@ -1286,6 +1286,8 @@ def pagina(titulo: str, cuerpo: str, canal: dict, raiz: str = "", descripcion: s
            '<meta name="robots" content="max-image-preview:large">\n'
            '<meta name="theme-color" content="#12100D">\n'
            f'<link rel="alternate" type="application/rss+xml" title="{escape(canal["nombre"])}" href="{URL}/feed.xml">\n')
+    if not indexar:   # noindex provisional (ver en_pausa)
+        seo = seo.replace('<meta name="robots" content="max-image-preview:large">', '<meta name="robots" content="noindex, follow">')
     if canal.get("google_verificacion"):
         seo += f'<meta name="google-site-verification" content="{escape(canal["google_verificacion"])}">\n'
     if canal.get("adsense"):   # Google AdSense: el código va en el <head> de todas las páginas
@@ -2101,7 +2103,7 @@ def inicio(canal: dict, expedientes: list[dict]) -> str:
 </section>
 <div class="blog-grid">
   <section aria-labelledby="ultimas">
-    <div class="seccion-cab"><div><span class="kicker">Recién publicadas</span><h2 id="ultimas">Últimas historias reales que parecen falsas</h2></div></div>
+    <div class="seccion-cab"><div><span class="kicker">Recién publicadas</span><h2 id="ultimas">Últimos folios del archivo</h2></div></div>
     <div class="entradas">{entradas}</div>
     <div class="botones"><a class="boton" href="folios.html">Ver las {len(expedientes)} historias</a><a class="boton secundario sorprendeme" href="buscar.html">Una historia al azar</a></div>
   </section>
@@ -2132,9 +2134,11 @@ def inicio(canal: dict, expedientes: list[dict]) -> str:
                         "películas perdidas", "mitos de la historia", "robos famosos", "desastres históricos"],
          "sameAs": [canal["youtube"]] + [u for _, u in REDES_SOCIALES]},
     ]
-    return pagina(f"Historias reales que parecen falsas | {MARCA}", cuerpo, canal,
-                  descripcion="Historias rarísimas de la historia que parecen mentira pero son verdad: casos reales increíbles, "
-                              "crímenes, leyendas y misterios, contados con sus fuentes.",
+    # La portada es la página de la marca. La búsqueda «historias reales que parecen falsas» es de PAGINA_RARAS, que
+    # tiene su título y a la que enlaza la portada: así no compiten (auditoría SEO del 2/12/2026).
+    return pagina(f"{MARCA}: misterios, crímenes y leyendas reales, con sus fuentes", cuerpo, canal,
+                  descripcion=f"{MARCA} es un archivo de casos reales de la historia: crímenes, misterios, leyendas y cine "
+                              "maldito, cada uno con su vídeo y las fuentes para comprobarlo.",
                   jsonld=jsonld)
 
 
@@ -2446,6 +2450,18 @@ def lo_que_aprenderas(e: dict) -> list[tuple[str, str]]:
     return [(c, "") for c in e.get("curiosidades", [])[:5]] if len(e.get("curiosidades", [])) >= 3 else apartados
 
 
+# Noindex provisional (datos/noindex.json, decisión de MAIN del 2/12/2026): folios sin artículo propio que no traían ni
+# clics ni impresiones. Siguen en la web y en sus listas, pero no en el sitemap ni en el índice de Google, hasta que
+# su artículo llegue a 800 palabras: entonces vuelven solos.
+NOINDEX = (set(json.loads((WEB / "datos" / "noindex.json").read_text(encoding="utf-8"))["folios"])
+           if (WEB / "datos" / "noindex.json").exists() else set())
+
+
+def en_pausa(e: dict) -> bool:
+    """True si el folio lleva noindex provisional: está en datos/noindex.json y su artículo aún no tiene 800 palabras."""
+    return e.get("_slug") in NOINDEX and len(" ".join(p for s in e.get("articulo", []) for p in s["parrafos"]).split()) < 800
+
+
 def minutos_lectura(e: dict) -> int:
     palabras = len(" ".join([e.get("resumen", "")] + [p for s in e.get("articulo", []) for p in s["parrafos"]]
                             + e.get("curiosidades", [])).split())
@@ -2650,7 +2666,7 @@ def expediente(e: dict, anterior: dict | None, siguiente: dict | None, canal: di
         })
     return pagina(f"{titulo_buscador(e)} · {MARCA}", cuerpo, canal, raiz="../", descripcion=e.get("resumen", ""),
                   ruta=ruta, imagen=imagen_compartir(e), tipo_og="video.other" if e.get("youtube") else "article", jsonld=jsonld,
-                  extra=COPIAR_JS, folio=str(e["_n"]))
+                  extra=COPIAR_JS, folio=str(e["_n"]), indexar=not en_pausa(e))
 
 
 def imagen_compartir(e: dict) -> str:
@@ -2983,7 +2999,7 @@ def generar() -> int:
     # Mapa del sitio y robots.txt: así los buscadores encuentran todas las páginas
     hoy = date.today().isoformat()
     entradas = [(f"{URL}/", visibles[0]["fecha"][:10] if visibles else hoy)]
-    entradas += [(f"{URL}/expedientes/{e['_slug']}.html", e["fecha"][:10]) for e in visibles]
+    entradas += [(f"{URL}/expedientes/{e['_slug']}.html", e["fecha"][:10]) for e in visibles if not en_pausa(e)]
     entradas += [(f"{URL}/{k}/", max((e["fecha"][:10] for e in visibles if e["tematica"] == k), default=hoy))
                  for k in TEMATICAS]
     entradas.append((f"{URL}/mapa.html", hoy))

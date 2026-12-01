@@ -1,0 +1,31 @@
+{
+  "nota": "Noindex provisional (decisión de MAIN, 2/12/2026, auditoría SEO): folios sin artículo propio y con 0 clics y 0 impresiones en Search Console (28 días hasta el 29/11). Llevan <meta robots noindex, follow> y no salen en el sitemap. Vuelven solos al índice cuando su artículo tiene 800 palabras o más. No añadas aquí folios con clics o impresiones.",
+  "folios": [
+    "alexander-selkirk-el-marinero-que-pidio-quedarse-solo-en-una-isla-y-lo",
+    "armisticio-la-tumba-que-dice-10-de-noviembre",
+    "ben-drowned-el-videojuego-encantado",
+    "bloody-mary-leyenda-o-verdad",
+    "candle-cove-el-programa-que-nunca-existio",
+    "chicago-1860-como-se-levanta-una-ciudad",
+    "coliseo-por-que-esta-lleno-de-agujeros",
+    "contra-el-hielo-la-historia-real-de-mikkelsen",
+    "el-casero-que-le-dio-nombre-a-mario",
+    "el-exorcista-el-caso-real-de-1949",
+    "el-ratoncito-perez-tiene-casa-en-madrid",
+    "el-verano-de-los-tiburones-de-1916",
+    "el-videojuego-que-atari-enterro-en-el-desierto",
+    "experimento-ruso-del-sueno-paso-de-verdad",
+    "la-chica-de-la-curva-de-donde-viene",
+    "la-gran-evasion-lo-que-la-pelicula-no-conto",
+    "latas-de-conserva-y-el-abrelatas",
+    "lavender-town-la-cancion-maldita-de-pokemon",
+    "moby-dick-la-ballena-que-hundio-un-barco-de-verdad",
+    "polybius-la-maquina-que-nadie-ha-encontrado",
+    "robinson-crusoe-pidio-que-lo-dejaran-solo",
+    "sacaron-un-cocodrilo-de-una-alcantarilla",
+    "teclado-qwerty-por-que-no-va-en-orden",
+    "titanic-existio-jack-dawson",
+    "torre-de-pisa-por-que-no-se-cae",
+    "vuelta-al-mundo-de-verdad-se-podia-en-80-dias"
+  ]
+}
