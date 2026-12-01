@@ -609,7 +609,7 @@ footer .lema { display:block; margin-bottom:12px; font-family:'Playfair Display'
   padding:12px; border-radius:var(--radio); border:1px solid var(--borde); background:var(--tarjeta); transition:border-color .3s; }
 .lista-raras a:hover { border-color:var(--rojo); color:var(--texto); }
 .lista-raras a::before { content:counter(n); font-family:'Playfair Display',serif; font-weight:900; font-size:40px; color:var(--rojo); text-align:center; }
-.lista-raras img { width:150px; aspect-ratio:16/9; object-fit:cover; border-radius:8px; filter:grayscale(.7) brightness(.75); }
+.lista-raras img { width:150px; height:auto; aspect-ratio:16/9; object-fit:cover; border-radius:8px; filter:grayscale(.7) brightness(.75); }
 .lista-raras h2 { font-size:20px; line-height:1.2; margin-bottom:4px; }
 .lista-raras p { font-size:15px; color:var(--texto-2); }
 .lista-lectores a { grid-template-columns:60px minmax(0,1fr); }
@@ -1612,14 +1612,14 @@ def ficha(e: dict, raiz: str = "", con_tema: bool = True) -> str:
     Los del Top 10 de Halloween llevan el puesto en grande («Nº 7»)."""
     tipo = "short" if e.get("tipo") == "short" else "video"
     meta = " · ".join(x for x in (e.get("lugar", ""), fecha_larga(e["fecha"])) if x)
-    img = e["_img"] if e["_img"].startswith("http") else raiz + e["_img"]
+    img, ancho, alto = foto(e, raiz)
     puesto = puesto_top(e)
     titulo = titulo_corto(e)
     tema = (f'<span class="etiqueta-tema">{escape(tematica(e)["nombre"])}</span>' if con_tema and e["tematica"] else "")
     clase = f' t-{e["tematica"]}" style="--acento:var(--t-acento)' if e["tematica"] else ""
     return (f'<a class="ficha{clase}" data-tipo="{tipo}" data-tema="{e["tematica"]}" data-folio="{e["_n"]}" '
             f'href="{raiz}expedientes/{e["_slug"]}.html">'
-            f'<div class="foto"><img class="img" src="{escape(img)}" alt="{escape(titulo)}" loading="lazy" decoding="async">'
+            f'<div class="foto"><img class="img" src="{escape(img)}" alt="{escape(titulo)}" width="{ancho}" height="{alto}" loading="lazy" decoding="async">'
             f'<span class="leido-marca">✓ LEÍDO</span><span class="tipo">{"SHORT" if tipo == "short" else "VÍDEO"}</span>'
             + (f'<span class="puesto">Nº {puesto}</span>' if puesto else "") + '</div>'
             f'<div class="txt"><div class="num mono">{escape(num_ficha(e))}</div>{tema}'
@@ -1754,13 +1754,43 @@ def parecidos(clave: str, todos: list[dict], raiz: str = "") -> str:
         f'<p style="margin-top:10px; font-size:14px"><a href="{raiz}{hermana}/">Ver {escape(TEMATICAS[hermana]["nombre"].lower())} →</a></p>')
 
 
+def ligera(origen: Path, nombre: str) -> str:
+    """Copia WebP de 960x540 de una imagen local (ligeras/<nombre>.webp) para las <img> y los fondos: pesa ~10 veces
+    menos que el PNG. La original sigue en og:image, JSON-LD y el feed. Solo se rehace si la original es más nueva."""
+    destino = WEB / "ligeras" / f"{nombre}.webp"
+    if not destino.exists() or destino.stat().st_mtime < origen.stat().st_mtime:
+        destino.parent.mkdir(exist_ok=True)
+        try:
+            import imageio_ffmpeg
+            subprocess.run([imageio_ffmpeg.get_ffmpeg_exe(), "-y", "-loglevel", "error", "-i", str(origen), "-vf",
+                            "scale=960:540:force_original_aspect_ratio=increase,crop=960:540", "-quality", "72",
+                            str(destino)], check=True, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        except Exception as error:  # sin ffmpeg, la web sigue con la imagen original
+            print(f"AVISO: no se pudo hacer la WebP de {origen.name}: {error}")
+            destino.unlink(missing_ok=True)
+            return ""
+    if SALIDA != WEB:
+        (SALIDA / "ligeras").mkdir(exist_ok=True)
+        shutil.copyfile(destino, SALIDA / "ligeras" / destino.name)
+    return f"ligeras/{destino.name}"
+
+
+def foto(e: dict, raiz: str = "") -> tuple[str, int, int]:
+    """La imagen de un folio para una <img> o un fondo, con su ancho y alto: la WebP ligera si la hay."""
+    if e.get("_ligera"):
+        return raiz + e["_ligera"], 960, 540
+    if e["_img"].startswith("http"):
+        return e["_img"], 480, 360
+    return raiz + e["_img"], 1200, 675
+
+
 def imagen_de(folios: list[dict], raiz: str = "") -> str:
     """La imagen más reciente de una lista de folios (mejor una miniatura propia que la de YouTube), para fondos."""
     propias = [e for e in folios if not e["_img"].startswith("http") and e["_img"] != "compartir.png"]
     e = (propias or folios or [None])[0]
     if not e:
         return ""
-    return e["_img"] if e["_img"].startswith("http") else raiz + e["_img"]
+    return foto(e, raiz)[0]
 
 
 def tarjeta_tematica(clave: str, i: int, folios: list[dict], raiz: str = "") -> str:
@@ -2000,16 +2030,16 @@ def primera_frase(texto: str) -> str:
 
 def entrada(e: dict, destacada: bool = False, raiz: str = "") -> str:
     """Una historia como entrada de blog: foto, fecha · sección · lectura, «Parece falso, pero…», titular, primera frase."""
-    img = e["_img"] if e["_img"].startswith("http") else raiz + e["_img"]
+    img, ancho, alto = foto(e, raiz)
     t = tematica(e)
     meta = [f"<span>{fecha_larga(e['fecha'])}</span>"]
     if t["nombre"]:
         meta.append(f"<b>{escape(t['nombre'])}</b>")
     meta.append(f"<span>{minutos_lectura(e)} min de lectura</span>")
     clase = f" t-{e['tematica']}" if e["tematica"] else ""
-    carga = "eager" if destacada else "lazy"
+    carga = 'eager" fetchpriority="high' if destacada else "lazy"
     return (f'<a class="entrada{" destacada" if destacada else ""}{clase}" data-folio="{e["_n"]}" href="{raiz}expedientes/{e["_slug"]}.html">'
-            f'<div class="foto"><img src="{escape(img)}" alt="{escape(titulo_corto(e))}" loading="{carga}" decoding="async"></div>'
+            f'<div class="foto"><img src="{escape(img)}" alt="{escape(titulo_corto(e))}" width="{ancho}" height="{alto}" loading="{carga}" decoding="async"></div>'
             f'<div class="texto-entrada"><div class="meta-blog">{"".join(meta)}</div><span class="gancho">Parece falso, pero…</span>'
             f'<h3>{escape(titulo_corto(e))}</h3><p>{escape(primera_frase(e.get("resumen", "")))}</p><span class="leer">Leer</span></div></a>')
 
@@ -2111,8 +2141,8 @@ def inicio(canal: dict, expedientes: list[dict]) -> str:
 def pagina_raras(listados: list[dict], canal: dict) -> str:
     """La página para compartir: todas las historias reales que parecen falsas, numeradas, con su primera frase."""
     n = len(listados)
-    items = "".join(f'<li><a href="expedientes/{e["_slug"]}.html"><img src="{escape(e["_img"])}" alt="{escape(titulo_corto(e))}" '
-                    f'loading="lazy" decoding="async"><div><h2>{escape(titulo_corto(e))}</h2>'
+    items = "".join(f'<li><a href="expedientes/{e["_slug"]}.html"><img src="{escape(foto(e)[0])}" alt="{escape(titulo_corto(e))}" '
+                    f'width="{foto(e)[1]}" height="{foto(e)[2]}" loading="lazy" decoding="async"><div><h2>{escape(titulo_corto(e))}</h2>'
                     f'<p>{escape(primera_frase(e.get("resumen", "")))}</p></div></a></li>' for e in listados)
     descripcion = (f"{n} historias reales que parecen falsas: cosas que parecen mentira pero son verdad, casos reales "
                    "increíbles y las historias más raras de la historia, con sus fuentes.")
@@ -2513,8 +2543,8 @@ def expediente(e: dict, anterior: dict | None, siguiente: dict | None, canal: di
 <p class="ver-yt"><a href="https://www.youtube.com/watch?v={escape(e['youtube'])}">Ver en YouTube</a></p>"""
     else:
         # Aún no está en YouTube: miniatura y aviso de dónde verlo
-        img = e["_img"] if e["_img"].startswith("http") else "../" + e["_img"]
-        video = (f'<img src="{escape(img)}" alt="{escape(e["titulo"])}" style="display:block; width:100%; border-radius:8px">'
+        img, ancho, alto = foto(e, "../")
+        video = (f'<img src="{escape(img)}" alt="{escape(e["titulo"])}" width="{ancho}" height="{alto}" style="display:block; width:100%; height:auto; border-radius:8px">'
                  '<p class="ver-yt">El vídeo de este folio ya está en '
                  '<a href="https://www.tiktok.com/@elfolio13" rel="noopener">TikTok</a> y muy pronto llegará a '
                  f'<a href="{escape(canal["youtube"])}">YouTube</a>.</p>')
@@ -2550,7 +2580,7 @@ def expediente(e: dict, anterior: dict | None, siguiente: dict | None, canal: di
             + (f' · <a href="../{e["tematica"]}/">{escape(t["nombre"])}</a>' if e["tematica"] else "")
             + (f' · {escape(e["epoca"])}' if e.get("epoca") else "")
             + (f' · Top 10 de Halloween, nº {puesto_top(e)}' if puesto_top(e) else "") + "</div>")
-    img_cab = e["_img"] if e["_img"].startswith("http") else "../" + e["_img"]
+    img_cab = foto(e, "../")[0]
     cuerpo = f"""<div class="exposicion" aria-hidden="true"></div>
 <main class="hist">
 <div class="hist-cab"><div class="fondo-img" style="background-image:url({escape(img_cab)})"></div><div class="ancho">
@@ -2745,9 +2775,11 @@ def generar() -> int:
         if origen and origen.exists():
             shutil.copyfile(origen, dir_min / f"{s}{origen.suffix.lower()}")
             e["_img"] = f"miniaturas/{s}{origen.suffix.lower()}"
+            e["_ligera"] = ligera(origen, s)
         elif e.get("num") and (WEB / "portadas" / f"{e['num']}.jpg").exists():
             # Portada horizontal limpia de un Short (la hace Promocion/portadas_shorts.py)
             e["_img"] = f"portadas/{e['num']}.jpg"
+            e["_ligera"] = ligera(WEB / e["_img"], e["num"])
             if SALIDA != WEB:
                 (SALIDA / "portadas").mkdir(exist_ok=True)
                 shutil.copyfile(WEB / e["_img"], SALIDA / e["_img"])
