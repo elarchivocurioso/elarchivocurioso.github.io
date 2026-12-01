@@ -1266,14 +1266,14 @@ TEMAS_CON_PAGINA: set[str] = set()   # lo fija generar(): etiquetas con página 
 
 def pagina(titulo: str, cuerpo: str, canal: dict, raiz: str = "", descripcion: str = "", extra: str = "",
            ruta: str = "", imagen: str = "compartir.png", tipo_og: str = "website", jsonld=None,
-           folio: str = "", indexar: bool = True) -> str:
+           folio: str = "", indexar: bool = True, canonica: str = "") -> str:
     texto = (descripcion or canal["lema"]).strip()
     if len(texto) > 158:   # Google corta hacia los 155-160 caracteres: mejor cortar nosotros, en una palabra
         texto = texto[:155].rsplit(" ", 1)[0].rstrip(",.;:") + "…"
     desc = escape(texto)
     halloween, navidad = es_halloween(), es_navidad()
     # Etiquetas para buscadores (Google, Bing) y para las vistas previas al compartir en redes
-    seo = (f'<link rel="canonical" href="{URL}/{ruta}">\n'
+    seo = (f'<link rel="canonical" href="{URL}/{canonica or ruta}">\n'
            f'<meta property="og:site_name" content="{escape(canal["nombre"])}">\n'
            '<meta property="og:locale" content="es_ES">\n'
            f'<meta property="og:type" content="{tipo_og}">\n'
@@ -1286,7 +1286,7 @@ def pagina(titulo: str, cuerpo: str, canal: dict, raiz: str = "", descripcion: s
            '<meta name="robots" content="max-image-preview:large">\n'
            '<meta name="theme-color" content="#12100D">\n'
            f'<link rel="alternate" type="application/rss+xml" title="{escape(canal["nombre"])}" href="{URL}/feed.xml">\n')
-    if not indexar:   # noindex provisional (ver en_pausa)
+    if not indexar:   # noindex provisional (ver tema_en_pausa)
         seo = seo.replace('<meta name="robots" content="max-image-preview:large">', '<meta name="robots" content="noindex, follow">')
     if canal.get("google_verificacion"):
         seo += f'<meta name="google-site-verification" content="{escape(canal["google_verificacion"])}">\n'
@@ -1697,7 +1697,7 @@ def pagina_tema(tema: str, expedientes: list[dict], canal: dict) -> str:
     jsonld = {"@context": "https://schema.org", "@type": "CollectionPage", "name": f"Folios: {tema}",
               "url": f"{URL}/{ruta}", "inLanguage": "es", "description": descripcion}
     return pagina(f"{tema}: historias reales con fuentes · {canal['nombre']}", cuerpo, canal, raiz="../",
-                  descripcion=descripcion, ruta=ruta, jsonld=jsonld)
+                  descripcion=descripcion, ruta=ruta, jsonld=jsonld, indexar=not tema_en_pausa(tema, expedientes))
 
 
 # ---------- Temáticas: mapa, línea de tiempo y «si te gusta esto» ----------
@@ -2450,16 +2450,21 @@ def lo_que_aprenderas(e: dict) -> list[tuple[str, str]]:
     return [(c, "") for c in e.get("curiosidades", [])[:5]] if len(e.get("curiosidades", [])) >= 3 else apartados
 
 
-# Noindex provisional (datos/noindex.json, decisión de MAIN del 2/12/2026): folios sin artículo propio que no traían ni
-# clics ni impresiones. Siguen en la web y en sus listas, pero no en el sitemap ni en el índice de Google, hasta que
-# su artículo llegue a 800 palabras: entonces vuelven solos.
-NOINDEX = (set(json.loads((WEB / "datos" / "noindex.json").read_text(encoding="utf-8"))["folios"])
-           if (WEB / "datos" / "noindex.json").exists() else set())
+def _datos_seo(nombre: str, clave: str):
+    ruta = WEB / "datos" / nombre
+    return json.loads(ruta.read_text(encoding="utf-8"))[clave] if ruta.exists() else {}
 
 
-def en_pausa(e: dict) -> bool:
-    """True si el folio lleva noindex provisional: está en datos/noindex.json y su artículo aún no tiene 800 palabras."""
-    return e.get("_slug") in NOINDEX and len(" ".join(p for s in e.get("articulo", []) for p in s["parrafos"]).split()) < 800
+# Decisiones SEO de MAIN del 2/12/2026 (auditoría de POSICIONAMIENTO). Se pueden deshacer vaciando estos archivos.
+# - datos/noindex.json: las páginas temas/ con menos de 4 folios llevan noindex, follow y salen del sitemap, salvo las
+#   que ya traían impresiones. Vuelven solas al índice cuando el tema llega a 4 folios.
+# - datos/canonical.json: en las parejas casi idénticas del mismo caso, la secundaria apunta con canonical a la principal.
+TEMAS_CON_VISITAS = set(_datos_seo("noindex.json", "temas_con_visitas"))
+CANONICA = _datos_seo("canonical.json", "secundaria_a_principal")
+
+
+def tema_en_pausa(tema: str, expedientes: list[dict]) -> bool:
+    return len(expedientes) < 4 and slug(tema) not in TEMAS_CON_VISITAS
 
 
 def minutos_lectura(e: dict) -> int:
@@ -2666,7 +2671,8 @@ def expediente(e: dict, anterior: dict | None, siguiente: dict | None, canal: di
         })
     return pagina(f"{titulo_buscador(e)} · {MARCA}", cuerpo, canal, raiz="../", descripcion=e.get("resumen", ""),
                   ruta=ruta, imagen=imagen_compartir(e), tipo_og="video.other" if e.get("youtube") else "article", jsonld=jsonld,
-                  extra=COPIAR_JS, folio=str(e["_n"]), indexar=not en_pausa(e))
+                  extra=COPIAR_JS, folio=str(e["_n"]),
+                  canonica=f"expedientes/{CANONICA[e['_slug']]}.html" if e["_slug"] in CANONICA else "")
 
 
 def imagen_compartir(e: dict) -> str:
@@ -2999,14 +3005,15 @@ def generar() -> int:
     # Mapa del sitio y robots.txt: así los buscadores encuentran todas las páginas
     hoy = date.today().isoformat()
     entradas = [(f"{URL}/", visibles[0]["fecha"][:10] if visibles else hoy)]
-    entradas += [(f"{URL}/expedientes/{e['_slug']}.html", e["fecha"][:10]) for e in visibles if not en_pausa(e)]
+    entradas += [(f"{URL}/expedientes/{e['_slug']}.html", e["fecha"][:10]) for e in visibles if e["_slug"] not in CANONICA]
     entradas += [(f"{URL}/{k}/", max((e["fecha"][:10] for e in visibles if e["tematica"] == k), default=hoy))
                  for k in TEMATICAS]
     entradas.append((f"{URL}/mapa.html", hoy))
     entradas.append((f"{URL}/redes.html", hoy))
     entradas.append((f"{URL}/{PAGINA_RARAS}", visibles[0]["fecha"][:10] if visibles else hoy))
     entradas.append((f"{URL}/folios.html", visibles[0]["fecha"][:10] if visibles else hoy))
-    entradas += [(f"{URL}/temas/{slug(t)}.html", max(e["fecha"][:10] for e in es)) for t, es in temas.items()]
+    entradas += [(f"{URL}/temas/{slug(t)}.html", max(e["fecha"][:10] for e in es)) for t, es in temas.items()
+                 if not tema_en_pausa(t, es)]
     entradas.append((f"{URL}/temas/index.html", hoy))
     entradas.append((f"{URL}/apoya.html", hoy))
     entradas.append((f"{URL}/historias-de-miedo-reales.html", hoy))

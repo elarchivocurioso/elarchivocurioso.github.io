@@ -1,0 +1,15 @@
+{
+  "nota": "Parejas casi idénticas del mismo caso (mapa-busquedas-folio13.md de POSICIONAMIENTO, sí de MAIN del 2/12/2026): la secundaria (clave) lleva canonical a la principal (valor) y sale del sitemap. No se borra ninguna página. Antes de añadir una, comprobar en Search Console que la secundaria no tiene clics ni impresiones.",
+  "secundaria_a_principal": {
+    "una-colilla-demostro-que-era-inocente-el-caso-de-mijas": "condenada-siendo-inocente-el-caso-de-mijas-y-la-prueba-de-adn-que-lo-c",
+    "condenados-por-un-crimen-que-nunca-existio-el-pastor-de-cuenca-volvio": "el-crimen-que-nunca-existio-el-pastor-de-cuenca-que-volvio-vivo-1910-1",
+    "el-parlamento-tuvo-que-empapar-sus-cortinas-para-aguantar-el-olor-del": "el-gran-hedor-el-verano-en-que-el-tamesis-casi-echa-al-parlamento-de-l",
+    "el-tren-que-hizo-huir-al-publico-y-el-mito-que-nadie-comprobo-lumiere": "el-tren-que-hizo-huir-al-publico-la-verdad-detras-del-mito-de-los-lumi",
+    "esta-pelicula-de-miedo-no-tiene-dueno-por-una-linea-que-desaparecio": "la-pelicula-de-miedo-que-se-quedo-sin-dueno-por-un-despiste-la-noche-d",
+    "la-verdad-sobre-las-habitaciones-secretas-de-h-h-holmes-el-estafador-d": "h-h-holmes-el-estafador-de-chicago-y-la-verdad-sobre-su-famoso-edifici",
+    "la-ola-de-melaza-que-mato-a-21-personas-el-culpable-fue-el-frio": "la-gran-inundacion-de-melaza-de-boston-la-ola-dulce-que-mato-a-21-pers",
+    "la-pelicula-de-vampiros-que-un-juez-ordeno-destruir-nosferatu-1922": "nosferatu-la-pelicula-de-vampiros-que-un-juez-ordeno-destruir-1922",
+    "top-7-halloween-el-caso-lizzie-borden-sigue-abierto-mas-de-130-anos-de": "lizzie-borden-la-mujer-que-una-cancion-declaro-culpable-y-un-jurado-ab",
+    "robinson-crusoe-pidio-que-lo-dejaran-solo": "alexander-selkirk-el-marinero-que-pidio-quedarse-solo-en-una-isla-y-lo"
+  }
+}
