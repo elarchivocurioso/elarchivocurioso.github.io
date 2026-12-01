@@ -563,6 +563,7 @@ sup.nota-fuente a:hover { background:var(--rojo); color:#fff; }
 footer { border-top:1px solid var(--borde); padding:36px 16px 44px; text-align:center; font-size:14px; color:var(--texto-3); }
 footer a { color:var(--texto-2); }
 footer small { display:inline-block; margin-top:8px; font-size:12px; }
+footer .legales { display:block; margin-top:10px; font-size:12px; }
 footer .siguenos { display:block; margin-bottom:12px; font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.06em; }
 footer .siguenos a { color:var(--texto); }
 footer .lema { display:block; margin-bottom:12px; font-family:'Playfair Display',serif; font-style:italic; font-size:20px; color:var(--texto); }
@@ -1343,7 +1344,7 @@ def pagina(titulo: str, cuerpo: str, canal: dict, raiz: str = "", descripcion: s
 {cinta_halloween(raiz) if halloween else ""}{cinta_navidad(canal, raiz) if navidad else ""}
 {cuerpo}
 {suscripcion(canal)}
-<footer><span class="lema">{escape(canal['lema'])}</span><span class="siguenos">Síguenos: <a href="https://www.instagram.com/elfolio13/" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@elfolio13" rel="noopener">TikTok</a> · <a href="{escape(canal['youtube'])}" rel="noopener">YouTube</a> · <a href="https://www.facebook.com/folio13" rel="noopener">Facebook</a> · <a href="{raiz}redes.html">Todas las redes</a></span>© {date.today().year} {MARCA} · <a href="{raiz}index.html#tematicas">Temáticas</a> · <a href="{raiz}mapa.html">Mapa</a> · <a href="{raiz}temas/index.html">Etiquetas</a> · <a href="{raiz}historias-de-miedo-reales.html">Historias de miedo</a> · {f'<a href="{raiz}opiniones.html">Opiniones</a> · ' if canal.get("opiniones_form") else ""}{f'<a href="{raiz}{PAGINA_CUENTA}">Cuenta tu historia</a> · <a href="{raiz}{LECTORES}/">Contadas por lectores</a> · ' if canal.get("historias_form") else ""}{f'<a href="{raiz}{PAGINA_LIBROS}">Biblioteca</a> · ' if canal.get("amazon_tag") else ""}<a href="{raiz}apoya.html">Apoya Folio 13</a> · <a href="{raiz}acerca.html">Cómo verificamos</a> · <a href="{raiz}privacidad.html">Política de privacidad</a> · <a href="{escape(canal['youtube'])}">YouTube</a> · <a href="{URL}/feed.xml">RSS</a>{aviso_afiliados(canal)}</footer>
+<footer><span class="lema">{escape(canal['lema'])}</span><span class="siguenos">Síguenos: <a href="https://www.instagram.com/elfolio13/" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@elfolio13" rel="noopener">TikTok</a> · <a href="{escape(canal['youtube'])}" rel="noopener">YouTube</a> · <a href="https://www.facebook.com/folio13" rel="noopener">Facebook</a> · <a href="{raiz}redes.html">Todas las redes</a></span>© {date.today().year} {MARCA} · <a href="{raiz}index.html#tematicas">Temáticas</a> · <a href="{raiz}mapa.html">Mapa</a> · <a href="{raiz}temas/index.html">Etiquetas</a> · <a href="{raiz}historias-de-miedo-reales.html">Historias de miedo</a> · {f'<a href="{raiz}opiniones.html">Opiniones</a> · ' if canal.get("opiniones_form") else ""}{f'<a href="{raiz}{PAGINA_CUENTA}">Cuenta tu historia</a> · <a href="{raiz}{LECTORES}/">Contadas por lectores</a> · ' if canal.get("historias_form") else ""}{f'<a href="{raiz}{PAGINA_LIBROS}">Biblioteca</a> · ' if canal.get("amazon_tag") else ""}<a href="{raiz}apoya.html">Apoya Folio 13</a> · <a href="{raiz}acerca.html">Cómo verificamos</a> · {"" if canal.get("legal_publicado") else f'<a href="{raiz}privacidad.html">Política de privacidad</a> · '}<a href="{escape(canal['youtube'])}">YouTube</a> · <a href="{URL}/feed.xml">RSS</a>{aviso_afiliados(canal)}{f'<span class="legales"><a href="{raiz}aviso-legal.html">Aviso legal</a> · <a href="{raiz}privacidad.html">Privacidad</a> · <a href="{raiz}politica-de-cookies.html">Cookies</a></span>' if canal.get("legal_publicado") else ""}</footer>
 {BASE_JS}{CARGAR_JS}{AMAZON_JS if canal.get("amazon_tag") else ""}{METRICAS_JS if canal.get("umami_id") else ""}{extra}
 </body>
 </html>
@@ -2793,6 +2794,22 @@ def acerca(canal: dict) -> str:
                   descripcion="Qué es Folio 13, cómo comprobamos cada folio y sus fuentes, y cómo contactar.")
 
 
+# Textos legales (aviso legal, privacidad RGPD y cookies). Se escriben a mano en Canal YouTube/Legal/ (fuera del
+# repositorio) y solo se publican si "legal_publicado" está en true en "canal". El NIF y la dirección van solo en el
+# aviso legal. Se enlazan al final del pie de todas las páginas.
+LEGAL = WEB.parent / "Legal"
+PAGINAS_LEGALES = (("aviso-legal", "Aviso legal", "Titular de Folio 13, condiciones de uso y propiedad intelectual."),
+                   ("privacidad", "Política de privacidad", "Qué datos trata Folio 13, para qué y cómo ejercer tus derechos."),
+                   ("politica-de-cookies", "Política de cookies", "Qué cookies y servicios externos usa Folio 13 y cómo cambiar tu consentimiento."))
+
+
+def pagina_legal(nombre: str, titulo: str, descripcion: str, canal: dict) -> str:
+    texto = (LEGAL / f"{nombre}.html").read_text(encoding="utf-8")
+    cuerpo = re.search(r"<main.*</main>", texto, re.S).group(0)
+    assert "[" + "NOMBRE" not in cuerpo and "[" + "NIF" not in cuerpo, f"Quedan huecos en Legal/{nombre}.html"
+    return pagina(f"{titulo} · {MARCA}", cuerpo, canal, descripcion=descripcion, ruta=f"{nombre}.html")
+
+
 def privacidad(canal: dict) -> str:
     cuerpo = """<main class="ancho legal">
 <a class="volver" href="index.html">← Inicio</a>
@@ -2838,6 +2855,8 @@ def privacidad(canal: dict) -> str:
 def generar() -> int:
     datos = json.loads(DATOS.read_text(encoding="utf-8-sig"))  # acepta archivos con o sin BOM
     canal = datos["canal"]
+    if os.environ.get("WEB_LEGAL_PRUEBA") and SALIDA != WEB:   # solo en la vista previa: ver los textos legales
+        canal["legal_publicado"] = True
     ahora = datetime.now()
     visibles = [e for e in datos["expedientes"] if datetime.fromisoformat(e["fecha"]) <= ahora]
     # Del más reciente al más antiguo; a igual fecha, por número (orden estable)
@@ -3058,7 +3077,11 @@ def generar() -> int:
     (SALIDA / "apoya.html").write_text(pagina_apoya(canal, listados), encoding="utf-8")
     de_miedo = [e for e in listados if es_de_miedo(e)]
     (SALIDA / "historias-de-miedo-reales.html").write_text(pagina_miedo(de_miedo, canal), encoding="utf-8")
-    (SALIDA / "privacidad.html").write_text(privacidad(canal), encoding="utf-8")
+    if canal.get("legal_publicado"):
+        for nombre, titulo, descripcion in PAGINAS_LEGALES:
+            (SALIDA / f"{nombre}.html").write_text(pagina_legal(nombre, titulo, descripcion, canal), encoding="utf-8")
+    else:
+        (SALIDA / "privacidad.html").write_text(privacidad(canal), encoding="utf-8")
     (SALIDA / "acerca.html").write_text(acerca(canal), encoding="utf-8")
     # GitHub Pages publica con Jekyll solo para dejar fuera los archivos internos (el código y los datos). Las páginas
     # no llevan cabecera «---», así que Jekyll las copia tal cual.
@@ -3134,6 +3157,8 @@ def generar() -> int:
         entradas += [(f"{URL}/{LECTORES}/{h['slug']}.html", h["fecha"][:10]) for h in historias]
     entradas.append((f"{URL}/acerca.html", hoy))
     entradas.append((f"{URL}/privacidad.html", hoy))
+    if canal.get("legal_publicado"):
+        entradas += [(f"{URL}/aviso-legal.html", hoy), (f"{URL}/politica-de-cookies.html", hoy)]
     (SALIDA / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{escape_xml(u)}</loc><lastmod>{f}</lastmod></url>\n" for u, f in entradas)
