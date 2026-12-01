@@ -2465,6 +2465,11 @@ CANONICA = _datos_seo("canonical.json", "secundaria_a_principal")
 PAREJAS = _datos_seo("parejas.json", "secundaria_a_principal")
 
 
+# Etiquetas que ya no existen (2/12/2026): «Siglo » salía vacío para los siglos anteriores al XV, y «Mitos» y
+# «Crímenes de España» se unieron a «Mitos de la historia» y «Crímenes históricos de España». Su página redirige.
+TEMAS_MOVIDOS = {"siglo": "index", "mitos": "mitos-de-la-historia", "crimenes-de-espana": "crimenes-historicos-de-espana"}
+
+
 def tema_en_pausa(tema: str, expedientes: list[dict]) -> bool:
     return len(expedientes) < 4 and slug(tema) not in TEMAS_CON_VISITAS
 
@@ -2924,6 +2929,14 @@ def generar() -> int:
     for tema, es in temas.items():
         (dir_temas / f"{slug(tema)}.html").write_text(pagina_tema(tema, es, canal), encoding="utf-8")
     (dir_temas / "index.html").write_text(indice_temas(temas, canal), encoding="utf-8")
+    # Etiquetas unidas o corregidas (2/12/2026): la página vieja no se quita, redirige a la nueva
+    for viejo, nuevo in TEMAS_MOVIDOS.items():
+        if not (dir_temas / f"{viejo}.html").exists():
+            (dir_temas / f"{viejo}.html").write_text(
+                f'<!doctype html><html lang="es"><head><meta charset="utf-8"><title>{MARCA}</title>'
+                f'<link rel="canonical" href="{URL}/temas/{nuevo}.html"><meta name="robots" content="noindex, follow">'
+                f'<meta http-equiv="refresh" content="0; url={nuevo}.html"></head>'
+                f'<body><p><a href="{nuevo}.html">Esta etiqueta se ha movido.</a></p></body></html>', encoding="utf-8")
     # Las 7 temáticas, cada una en su carpeta (/paranormal/, /crimenes/…), y el mapa de todos los folios
     for i, clave in enumerate(TEMATICAS, 1):
         carpeta = SALIDA / clave
