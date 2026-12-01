@@ -1,0 +1,32 @@
+{
+  "nota": "Mismo caso en dos páginas (mapa-busquedas-folio13.md de POSICIONAMIENTO, sí de MAIN del 2/12/2026): la secundaria (clave) enlaza arriba a la principal («El caso completo») y la principal a la secundaria («Otro detalle del caso»). Las casi idénticas llevan además canonical (canonical.json).",
+  "secundaria_a_principal": {
+    "un-volcan-ayudo-a-crear-a-frankenstein": "1816-el-ano-sin-verano-el-volcan-que-trajo-nieve-en-junio-y-creo-a-fra",
+    "alferez-tolkien-enfermo-la-linea-que-lo-saco-del-somme": "el-oficial-de-transmisiones-que-acabaria-escribiendo-sobre-hobbits",
+    "asi-invento-la-prensa-a-la-vampira-de-barcelona-1912": "la-vampira-de-barcelona-lo-que-la-prensa-invento-sobre-enriqueta-marti",
+    "el-libro-de-flamel-aparecio-194-anos-despues-de-su-muerte": "como-acabo-en-una-verduleria-la-lapida-de-un-inmortal",
+    "una-colilla-demostro-que-era-inocente-el-caso-de-mijas": "condenada-siendo-inocente-el-caso-de-mijas-y-la-prueba-de-adn-que-lo-c",
+    "condenados-por-un-crimen-que-nunca-existio-el-pastor-de-cuenca-volvio": "el-crimen-que-nunca-existio-el-pastor-de-cuenca-que-volvio-vivo-1910-1",
+    "cuando-galdos-se-hizo-cronista-de-sucesos-el-crimen-de-la-calle-fuenca": "el-crimen-de-la-calle-fuencarral-el-primer-juicio-paralelo-de-espana-1",
+    "excalibur-es-una-leyenda-esta-espada-no": "de-quien-son-los-brazos-momificados-junto-a-la-espada-en-la-roca",
+    "el-barco-fantasma-mary-celeste-el-creador-de-sherlock-holmes-invento-p": "el-misterio-del-mary-celeste-el-barco-que-aparecio-sin-nadie-a-bordo-1",
+    "marqueses-de-urquijo-las-preguntas-que-nadie-contesto": "el-caso-de-los-marqueses-de-urquijo-una-sentencia-y-demasiadas-pregunt",
+    "enviaron-mensajes-sin-baterias-gracias-a-una-tormenta-solar": "el-evento-carrington-la-tormenta-solar-de-1859-que-incendio-los-telegr",
+    "la-pista-que-delato-a-la-banda-del-expreso-de-andalucia-un-taxi-y-un-s": "el-golpe-al-expreso-de-andalucia-el-caso-que-la-policia-cerro-en-menos",
+    "el-parlamento-tuvo-que-empapar-sus-cortinas-para-aguantar-el-olor-del": "el-gran-hedor-el-verano-en-que-el-tamesis-casi-echa-al-parlamento-de-l",
+    "el-hombre-que-vendio-la-torre-eiffel-y-su-victima-no-lo-denuncio": "victor-lustig-el-estafador-que-vendio-la-torre-eiffel",
+    "miles-de-personas-hicieron-cola-para-ver-un-hueco-vacio-la-mona-lisa-1": "el-ladron-que-hizo-famosa-a-la-mona-lisa-la-verdad-del-hurto-del-louvr",
+    "el-toro-negro-de-la-cena-que-inspiro-la-boda-roja": "la-boda-roja-no-salio-de-una-boda",
+    "el-tren-que-hizo-huir-al-publico-y-el-mito-que-nadie-comprobo-lumiere": "el-tren-que-hizo-huir-al-publico-la-verdad-detras-del-mito-de-los-lumi",
+    "esta-pelicula-de-miedo-no-tiene-dueno-por-una-linea-que-desaparecio": "la-pelicula-de-miedo-que-se-quedo-sin-dueno-por-un-despiste-la-noche-d",
+    "esta-pelicula-de-vampiros-ardio-en-1965-y-nadie-ha-vuelto-a-verla": "la-pelicula-perdida-mas-buscada-del-cine-london-after-midnight-1927-ci",
+    "la-verdad-sobre-las-habitaciones-secretas-de-h-h-holmes-el-estafador-d": "h-h-holmes-el-estafador-de-chicago-y-la-verdad-sobre-su-famoso-edifici",
+    "la-fiebre-de-los-tulipanes-no-arruino-holanda-el-mito-que-te-contaron": "la-fiebre-de-los-tulipanes-la-primera-burbuja-de-la-historia-o-un-mito",
+    "la-ola-de-melaza-que-mato-a-21-personas-el-culpable-fue-el-frio": "la-gran-inundacion-de-melaza-de-boston-la-ola-dulce-que-mato-a-21-pers",
+    "la-pelicula-de-vampiros-que-un-juez-ordeno-destruir-nosferatu-1922": "nosferatu-la-pelicula-de-vampiros-que-un-juez-ordeno-destruir-1922",
+    "lizzie-borden-quemo-un-vestido-tres-dias-despues-del-crimen": "lizzie-borden-la-mujer-que-una-cancion-declaro-culpable-y-un-jurado-ab",
+    "top-7-halloween-el-caso-lizzie-borden-sigue-abierto-mas-de-130-anos-de": "lizzie-borden-la-mujer-que-una-cancion-declaro-culpable-y-un-jurado-ab",
+    "una-barra-de-hierro-le-atraveso-la-cabeza-y-a-los-minutos-estaba-habla": "phineas-gage-el-hombre-que-sobrevivio-a-una-barra-de-hierro-en-la-cabe",
+    "robinson-crusoe-pidio-que-lo-dejaran-solo": "alexander-selkirk-el-marinero-que-pidio-quedarse-solo-en-una-isla-y-lo"
+  }
+}

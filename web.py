@@ -2461,6 +2461,8 @@ def _datos_seo(nombre: str, clave: str):
 # - datos/canonical.json: en las parejas casi idénticas del mismo caso, la secundaria apunta con canonical a la principal.
 TEMAS_CON_VISITAS = set(_datos_seo("noindex.json", "temas_con_visitas"))
 CANONICA = _datos_seo("canonical.json", "secundaria_a_principal")
+# - datos/parejas.json: el mismo caso en dos páginas; se enlazan entre sí arriba («El caso completo» / «Otro detalle»).
+PAREJAS = _datos_seo("parejas.json", "secundaria_a_principal")
 
 
 def tema_en_pausa(tema: str, expedientes: list[dict]) -> bool:
@@ -2573,6 +2575,12 @@ def expediente(e: dict, anterior: dict | None, siguiente: dict | None, canal: di
         ep = e["_episodio"]
         video += (f'<div class="relacionado"><p>📂 Este Short es un adelanto. El folio completo, con todo el '
                   f'contexto y las fuentes: <a href="{ep["_slug"]}.html">{escape(ep["titulo"])}</a></p></div>')
+    for x in e.get("_caso_completo", []):
+        video += (f'<div class="relacionado"><p>📂 El caso completo, con todo el contexto y las fuentes: '
+                  f'<a href="{x["_slug"]}.html">{escape(titulo_corto(x))}</a></p></div>')
+    for x in e.get("_otro_detalle", []):
+        video += (f'<div class="relacionado"><p>🔎 Otro detalle del caso: '
+                  f'<a href="{x["_slug"]}.html">{escape(titulo_corto(x))}</a></p></div>')
     # Los Shorts sacados de este episodio no tienen tarjeta propia: van aquí, en «En 1 minuto»
     en_un_minuto = ""
     for s in e.get("_shorts", []):
@@ -2817,6 +2825,13 @@ def generar() -> int:
         if episodio:
             e["_episodio"] = episodio
             episodio.setdefault("_shorts", []).append(e)
+    # El mismo caso en dos páginas (datos/parejas.json): si no las une ya «de», se enlazan entre sí
+    por_slug = {e["_slug"]: e for e in visibles}
+    for secundaria, principal in PAREJAS.items():
+        s, pr = por_slug.get(secundaria), por_slug.get(principal)
+        if s and pr and s.get("_episodio") is not pr:
+            s.setdefault("_caso_completo", []).append(pr)
+            pr.setdefault("_otro_detalle", []).append(s)
     for p in partes:
         if por_num.get(p["parte_de"]):
             por_num[p["parte_de"]].setdefault("_partes", []).append(p)
