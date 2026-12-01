@@ -75,9 +75,10 @@ WEB = Path(os.environ.get("WEB_DIR") or Path(__file__).resolve().parent)
 SALIDA = Path(os.environ.get("WEB_SALIDA") or WEB)   # dónde se escribe la web (vista previa: otra carpeta)
 DATOS = WEB / "datos" / "expedientes.json"
 CLAVE_INDEXNOW = WEB / "datos" / "indexnow.txt"
-LOGO_ORIGEN = WEB.parent / "Identidad" / "Folio 13" / "icono.png"
+LOGO_ORIGEN = WEB.parent / "Identidad" / "Folio 13" / "v2" / "icono.png"   # el sello oficial (desde el 2/12/2026)
+PERFIL_ORIGEN = WEB.parent / "Identidad" / "Folio 13" / "v2" / "foto-perfil.png"   # la imagen de Organization
 BANNER_ORIGEN = WEB.parent / "Identidad" / "Folio 13" / "compartir-web.png"   # banner.png reducido a 1200×675
-ICONOS = ("favicon-32.png", "apple-touch-icon.png")   # hechos una vez a partir de Identidad/Folio 13/icono.png
+ICONOS = ("favicon-32.png", "apple-touch-icon.png", "favicon.ico")   # hechos una vez (ffmpeg) a partir de LOGO_ORIGEN
 
 
 def _dominio() -> str:
@@ -2207,7 +2208,7 @@ def inicio(canal: dict, expedientes: list[dict]) -> str:
          "blogPost": [{"@type": "BlogPosting", "headline": titulo_corto(e)[:110], "url": f"{URL}/expedientes/{e['_slug']}.html",
                        "datePublished": fecha_iso(e["fecha"])} for e in ultimas]},
         {"@context": "https://schema.org", "@type": "Organization", "name": MARCA, "alternateName": ANTES, "url": f"{URL}/",
-         "slogan": canal["lema"], "description": canal["descripcion"], "logo": f"{URL}/logo.png",
+         "slogan": canal["lema"], "description": canal["descripcion"], "logo": f"{URL}/logo.png", "image": f"{URL}/perfil.png",
          # De qué sabe la web: ayuda a buscadores y asistentes de IA a saber cuándo recomendarla
          "knowsAbout": ["historias reales", "crímenes históricos", "leyendas", "misterios sin resolver", "cine maldito",
                         "películas perdidas", "mitos de la historia", "robos famosos", "desastres históricos"],
@@ -3094,6 +3095,8 @@ def generar() -> int:
         shutil.copytree(WEB / "fuentes", SALIDA / "fuentes", dirs_exist_ok=True)
     if LOGO_ORIGEN.exists():
         shutil.copyfile(LOGO_ORIGEN, SALIDA / "logo.png")
+    if PERFIL_ORIGEN.exists():
+        shutil.copyfile(PERFIL_ORIGEN, SALIDA / "perfil.png")
     if BANNER_ORIGEN.exists():
         shutil.copyfile(BANNER_ORIGEN, SALIDA / "compartir.png")
     if SALIDA != WEB:
