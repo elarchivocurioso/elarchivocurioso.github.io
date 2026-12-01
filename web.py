@@ -444,6 +444,13 @@ header nav a:hover { color:#fff; }
 .reproductor { position:relative; width:100%; aspect-ratio:16/9; overflow:hidden; background:#000; border-radius:var(--radio); box-shadow:0 30px 80px -30px rgba(0,0,0,.95), 0 0 0 1px var(--borde); }
 .reproductor.short { max-width:340px; aspect-ratio:9/16; margin:0 auto; }
 .reproductor iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+.cargar { position:absolute; inset:0; width:100%; height:100%; border:0; padding:16px; cursor:pointer; color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; background:#000 center/cover no-repeat; font:inherit; text-align:center; }
+.cargar::before { content:''; position:absolute; inset:0; background:rgba(0,0,0,.55); }
+.cargar > * { position:relative; }
+.cargar .play { width:68px; height:68px; border-radius:50%; background:var(--rojo); display:grid; place-items:center; font-size:26px; }
+.cargar small, .cargar-form small { font-size:12px; opacity:.85; max-width:40ch; line-height:1.4; }
+.cargar small a { color:#fff; }
+.cargar-form { display:flex; flex-direction:column; align-items:flex-start; gap:8px; padding:18px; border:1px dashed var(--borde); border-radius:var(--radio); }
 .ver-yt { margin-top:10px; text-align:center; font-size:14px; }
 .bloque { margin-top:40px; }
 .bloque h2 { font-weight:700; font-size:29px; margin-bottom:14px; line-height:1.15; }
@@ -1310,8 +1317,9 @@ def pagina(titulo: str, cuerpo: str, canal: dict, raiz: str = "", descripcion: s
 <meta name="description" content="{desc}">
 {seo}<link rel="icon" type="image/png" sizes="32x32" href="{raiz}favicon-32.png">
 <link rel="apple-touch-icon" href="{raiz}apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=IBM+Plex+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Special+Elite&display=swap">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; object-src 'none'; base-uri 'self'; form-action 'self' https://tally.so">
+<link rel="stylesheet" href="{raiz}fuentes/fuentes.css">
 <style>{CSS}{HALLOWEEN_CSS if halloween else ""}{NAVIDAD_CSS if navidad else ""}</style>
 <script>document.documentElement.classList.add('con-js');</script>
 {HALLOWEEN_INICIO if halloween else ""}{NAVIDAD_INICIO if navidad else ""}
@@ -1336,7 +1344,7 @@ def pagina(titulo: str, cuerpo: str, canal: dict, raiz: str = "", descripcion: s
 {cuerpo}
 {suscripcion(canal)}
 <footer><span class="lema">{escape(canal['lema'])}</span><span class="siguenos">Síguenos: <a href="https://www.instagram.com/elfolio13/" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@elfolio13" rel="noopener">TikTok</a> · <a href="{escape(canal['youtube'])}" rel="noopener">YouTube</a> · <a href="https://www.facebook.com/folio13" rel="noopener">Facebook</a> · <a href="{raiz}redes.html">Todas las redes</a></span>© {date.today().year} {MARCA} · <a href="{raiz}index.html#tematicas">Temáticas</a> · <a href="{raiz}mapa.html">Mapa</a> · <a href="{raiz}temas/index.html">Etiquetas</a> · <a href="{raiz}historias-de-miedo-reales.html">Historias de miedo</a> · {f'<a href="{raiz}opiniones.html">Opiniones</a> · ' if canal.get("opiniones_form") else ""}{f'<a href="{raiz}{PAGINA_CUENTA}">Cuenta tu historia</a> · <a href="{raiz}{LECTORES}/">Contadas por lectores</a> · ' if canal.get("historias_form") else ""}{f'<a href="{raiz}{PAGINA_LIBROS}">Biblioteca</a> · ' if canal.get("amazon_tag") else ""}<a href="{raiz}apoya.html">Apoya Folio 13</a> · <a href="{raiz}acerca.html">Cómo verificamos</a> · <a href="{raiz}privacidad.html">Política de privacidad</a> · <a href="{escape(canal['youtube'])}">YouTube</a> · <a href="{URL}/feed.xml">RSS</a>{aviso_afiliados(canal)}</footer>
-{BASE_JS}{AMAZON_JS if canal.get("amazon_tag") else ""}{METRICAS_JS if canal.get("umami_id") else ""}{extra}
+{BASE_JS}{CARGAR_JS}{AMAZON_JS if canal.get("amazon_tag") else ""}{METRICAS_JS if canal.get("umami_id") else ""}{extra}
 </body>
 </html>
 """
@@ -1382,10 +1390,8 @@ def formulario_opinion(canal: dict, e: dict | None = None) -> str:
                     'opcional y nombre opcional. Se activa en cuanto exista el formulario de Tally.</p></div>')
         return ""
     oculto = f"&expediente={urllib.parse.quote(e['_slug'])}" if e else "&expediente=general"
-    return (f'<iframe class="formulario" data-tally-src="https://tally.so/embed/{escape(form)}?alignLeft=1&hideTitle=1'
-            f'&transparentBackground=1&dynamicHeight=1{oculto}" loading="lazy" width="100%" height="320" frameborder="0" '
-            f'title="Deja tu opinión"></iframe>'
-            '<script async src="https://tally.so/widgets/embed.js"></script>'
+    return (formulario_tally(f"https://tally.so/embed/{form}?alignLeft=1&hideTitle=1&transparentBackground=1"
+                             f"&dynamicHeight=1{oculto}", 320, "Deja tu opinión") +
             '<p class="nota" style="margin-top:8px">Las opiniones se revisan antes de publicarse. No pedimos correo ni cuenta.</p>')
 
 
@@ -1434,7 +1440,7 @@ def pagina_apoya(canal: dict, expedientes: list[dict]) -> str:
 <div class="bloque"><h2>En qué se usa tu ayuda</h2><ul class="curiosidades">
 <li>Abrir más folios, con más investigación y mejores fuentes.</li>
 <li>Una voz más natural para los vídeos.</li>
-<li>Un dominio propio para la web, para que sea más fácil de encontrar y recordar.</li></ul></div>
+<li>Mantener la web, su dominio y las herramientas con las que se hacen los vídeos.</li></ul></div>
 {donar}
 {bloque_libros}
 <div class="bloque"><h2>Y gratis</h2><p>Compartir un folio con alguien a quien le vaya a encantar{', <a href="opiniones.html">dejar tu opinión</a>' if canal.get("opiniones_form") else ""} o suscribirte al <a href="{escape(canal['youtube'])}">canal de YouTube</a> también ayuda muchísimo.</p></div>
@@ -1754,6 +1760,78 @@ def parecidos(clave: str, todos: list[dict], raiz: str = "") -> str:
         f'<li><small>{escape(tematica(e)["nombre"])}</small><a href="{raiz}expedientes/{e["_slug"]}.html">'
         f'{escape(titulo_limpio(e)["titulo"])}</a></li>' for e in otros[:4]) + "</ul>"
         f'<p style="margin-top:10px; font-size:14px"><a href="{raiz}{hermana}/">Ver {escape(TEMATICAS[hermana]["nombre"].lower())} →</a></p>')
+
+
+CREDITOS_VIDEOS = WEB.parent / "Automatizacion" / "fabrica" / "salida"
+
+
+def creditos_imagenes(e: dict) -> str:
+    """Créditos de las imágenes del vídeo del folio (autor, licencia y enlace a Wikimedia Commons), los mismos que van
+    en su descripción de YouTube: salen de fabrica/salida/<num>-…-creditos.txt. Las CC BY-SA exigen esta atribución."""
+    if not e.get("num") or not CREDITOS_VIDEOS.exists():
+        return ""
+    archivos = sorted(CREDITOS_VIDEOS.glob(f"{e['num']}-*-creditos.txt"), key=lambda f: f.stat().st_mtime)
+    if not archivos:
+        return ""
+    lineas = [l.strip() for l in archivos[-1].read_text(encoding="utf-8").splitlines() if l.strip()]
+
+    def con_enlaces(texto: str) -> str:
+        partes = re.split(r"(https?://[^\s)]+)", texto)
+        return "".join(f'<a href="{escape(x)}" rel="noopener">Commons</a>' if x.startswith("http") else escape(x)
+                       for x in partes)
+
+    items = "".join(f"<li>{con_enlaces(l[2:])}</li>" if l.startswith("- ") else f"<li><b>{escape(l)}</b></li>"
+                    for l in lineas)
+    if not items:
+        return ""
+    return (f'<details class="bloque creditos"><summary>Créditos de las imágenes del vídeo ({len(lineas)})</summary>'
+            f'<p class="nota">Obras de dominio público o con licencia libre, casi todas de Wikimedia Commons. '
+            f'Cada una con su autor, su licencia y el enlace a su ficha.</p><ul class="fuentes">{items}</ul></details>')
+
+
+def video_youtube(id_: str, titulo: str, img: str, tipo: str = "video") -> str:
+    """Reproductor de YouTube con «clic para cargar»: hasta que la persona pulsa, solo se ve la miniatura de la propia
+    web y no se conecta con YouTube (Google). Al pulsar, CARGAR_JS pone el iframe de youtube-nocookie con autoplay."""
+    if img.startswith("http"):   # la miniatura de YouTube también conectaría con Google: mejor fondo negro
+        img = ""
+    return (f'<div class="reproductor {tipo}"><button type="button" class="cargar" data-yt="{escape(id_)}" '
+            f'data-titulo="{escape(titulo)}" style="background-image:url(&quot;{escape(img)}&quot;)" '
+            f'aria-label="Ver el vídeo: {escape(titulo)}"><span class="play" aria-hidden="true">▶</span>'
+            '<small>Al pulsar se carga el vídeo desde YouTube (Google), que puede usar cookies. '
+            '<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacidad de Google</a></small>'
+            '</button></div>')
+
+
+def formulario_tally(src: str, alto: int, titulo: str) -> str:
+    """Formulario de Tally con «clic para cargar»: no conecta con tally.so hasta que la persona lo pide."""
+    return (f'<div class="cargar-form" data-tally="{escape(src)}" data-alto="{alto}" data-titulo="{escape(titulo)}">'
+            f'<button type="button" class="boton">{escape(titulo)}: abrir el formulario</button>'
+            '<small>El formulario es de Tally (tally.so). Al abrirlo se conecta con Tally, que guarda lo que envíes según su '
+            '<a href="https://tally.so/help/privacy-policy" target="_blank" rel="noopener">política de privacidad</a>. '
+            'Lo que mandes se usa solo para leerlo y, si se aprueba, publicarlo; puedes pedir que se borre. '
+            'Más información en la <a href="/privacidad.html">política de privacidad</a>.</small></div>')
+
+
+CARGAR_JS = """<script>
+document.addEventListener('click', function (ev) {
+  var b = ev.target.closest('.cargar');
+  if (b && !ev.target.closest('a')) {
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.yt + '?autoplay=1';
+    f.title = b.dataset.titulo; f.allowFullscreen = true;
+    f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    b.replaceWith(f); return;
+  }
+  var c = ev.target.closest('.cargar-form button');
+  if (c) {
+    var d = c.parentNode, i = document.createElement('iframe');
+    i.className = 'formulario'; i.src = d.dataset.tally; i.width = '100%'; i.height = d.dataset.alto;
+    i.title = d.dataset.titulo; i.setAttribute('frameborder', '0');
+    d.replaceWith(i);
+    if (!window.Tally) { var s = document.createElement('script'); s.src = 'https://tally.so/widgets/embed.js'; document.body.appendChild(s); }
+  }
+});
+</script>"""
 
 
 def ligera(origen: Path, nombre: str) -> str:
@@ -2177,10 +2255,8 @@ def formulario_historia(canal: dict) -> str:
     form = canal.get("historias_form")
     if not form:
         return ""
-    return (f'<iframe class="formulario" data-tally-src="https://tally.so/embed/{escape(form)}?alignLeft=1&hideTitle=1'
-            f'&transparentBackground=1&dynamicHeight=1" loading="lazy" width="100%" height="900" frameborder="0" '
-            f'title="Cuenta tu historia"></iframe>'
-            '<script async src="https://tally.so/widgets/embed.js"></script>')
+    return formulario_tally(f"https://tally.so/embed/{form}?alignLeft=1&hideTitle=1&transparentBackground=1"
+                            "&dynamicHeight=1", 900, "Cuenta tu historia")
 
 
 def pagina_cuenta(canal: dict, historias: list[dict]) -> str:
@@ -2565,9 +2641,7 @@ def expediente(e: dict, anterior: dict | None, siguiente: dict | None, canal: di
                + "".join(f'<a href="{r["_slug"]}.html"><small>{escape(num_ficha(r).split(" · ")[0])}</small>{escape(r["titulo"])}</a>'
                          for r in e["_relacionados"]) + "</div></nav>" + nav)
     if e.get("youtube"):
-        video = f"""<div class="reproductor {tipo}"><iframe src="https://www.youtube-nocookie.com/embed/{escape(e['youtube'])}"
-  title="{escape(e['titulo'])}" loading="lazy" allowfullscreen
-  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"></iframe></div>
+        video = f"""{video_youtube(e['youtube'], e['titulo'], foto(e, "../")[0], tipo)}
 <p class="ver-yt"><a href="https://www.youtube.com/watch?v={escape(e['youtube'])}">Ver en YouTube</a></p>"""
     else:
         # Aún no está en YouTube: miniatura y aviso de dónde verlo
@@ -2589,19 +2663,13 @@ def expediente(e: dict, anterior: dict | None, siguiente: dict | None, canal: di
     # Los Shorts sacados de este episodio no tienen tarjeta propia: van aquí, en «En 1 minuto»
     en_un_minuto = ""
     for s in e.get("_shorts", []):
-        reproductor = (f'<div class="reproductor short"><iframe src="https://www.youtube-nocookie.com/embed/{escape(s["youtube"])}"'
-                       f' title="{escape(s["titulo"])}" loading="lazy" allowfullscreen'
-                       ' allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share">'
-                       '</iframe></div>') if s.get("youtube") else ""
+        reproductor = video_youtube(s["youtube"], s["titulo"], foto(s, "../")[0], "short") if s.get("youtube") else ""
         en_un_minuto += (f'<div class="bloque"><h2>En 1 minuto</h2>{reproductor}<p class="ver-yt">'
                          f'<a href="{s["_slug"]}.html">{escape(s["titulo"])}</a>: lo que cuenta este Short, con más detalle</p></div>')
     # Las partes en vertical de este episodio (sin página propia)
     if e.get("_partes"):
         reproductores = "".join(
-            f'<div class="reproductor short"><iframe src="https://www.youtube-nocookie.com/embed/{escape(p["youtube"])}"'
-            f' title="{escape(p["titulo"])}" loading="lazy" allowfullscreen'
-            ' allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share">'
-            '</iframe></div>' for p in e["_partes"] if p.get("youtube"))
+            video_youtube(p["youtube"], p["titulo"], foto(e, "../")[0], "short") for p in e["_partes"] if p.get("youtube"))
         en_un_minuto += f'<div class="bloque"><h2>Este folio, en partes</h2>{reproductores}</div>'
     final = ""
     if siguiente or anterior:
@@ -2632,6 +2700,7 @@ def expediente(e: dict, anterior: dict | None, siguiente: dict | None, canal: di
 {texto}
 {faq}
 {en_un_minuto}
+{creditos_imagenes(e)}
 {quiz}
 {lecturas}
 {apoyo(canal, "../")}
@@ -2745,7 +2814,7 @@ def privacidad(canal: dict) -> str:
   <li>La herramienta no recopila datos de los espectadores del canal.</li>
 </ul>
 <h2>4. Esta web</h2>
-<p>Esta web no usa cookies propias. Los vídeos se muestran con el reproductor de YouTube en modo de privacidad mejorada (youtube-nocookie.com); al reproducirlos se aplica la política de privacidad de Google.</p>
+<p>Esta web no usa cookies propias y sirve sus fuentes e imágenes desde el propio dominio. Los vídeos de YouTube no se cargan hasta que pulsas sobre ellos: entonces se conecta con YouTube en modo de privacidad mejorada (youtube-nocookie.com) y se aplica la política de privacidad de Google. Lo mismo pasa con los formularios de Tally: solo se cargan si pulsas «abrir el formulario».</p>
 <p><b>Publicidad.</b> Esta web muestra anuncios de Google AdSense. Google y sus socios pueden usar cookies para mostrar anuncios según tus visitas a esta y otras webs. En la Unión Europea, te pedimos tu consentimiento antes, con el aviso de privacidad de Google. Puedes desactivar la publicidad personalizada en <a href="https://adssettings.google.com">la configuración de anuncios de Google</a>, y ver cómo usa Google los datos en <a href="https://policies.google.com/technologies/partner-sites">esta página</a>.</p>
 <p><b>Tu archivo.</b> La web recuerda en tu propio navegador (localStorage) qué folios has abierto, para el contador «Has leído X de N». No se envía a ningún sitio.</p>
 <p><b>Opiniones.</b> El formulario de opiniones es de Tally. Solo se publican las opiniones aprobadas, sin correo.</p>
@@ -2991,7 +3060,15 @@ def generar() -> int:
     (SALIDA / "historias-de-miedo-reales.html").write_text(pagina_miedo(de_miedo, canal), encoding="utf-8")
     (SALIDA / "privacidad.html").write_text(privacidad(canal), encoding="utf-8")
     (SALIDA / "acerca.html").write_text(acerca(canal), encoding="utf-8")
-    (SALIDA / ".nojekyll").write_text("", encoding="utf-8")
+    # GitHub Pages publica con Jekyll solo para dejar fuera los archivos internos (el código y los datos). Las páginas
+    # no llevan cabecera «---», así que Jekyll las copia tal cual.
+    (SALIDA / ".nojekyll").unlink(missing_ok=True)
+    (SALIDA / "_config.yml").write_text(
+        "# Lo genera web.py. Archivos internos que no se publican en la web.\n"
+        "exclude: [web.py, seo_revision.py, __pycache__, datos, enlaces.json, borradores, \"*.py\", \"*.pyc\"]\n",
+        encoding="utf-8")
+    if SALIDA != WEB:
+        shutil.copytree(WEB / "fuentes", SALIDA / "fuentes", dirs_exist_ok=True)
     if LOGO_ORIGEN.exists():
         shutil.copyfile(LOGO_ORIGEN, SALIDA / "logo.png")
     if BANNER_ORIGEN.exists():

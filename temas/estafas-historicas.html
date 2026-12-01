@@ -22,8 +22,9 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Folios: Estafas históricas", "url": "https://folio13.com/temas/estafas-historicas.html", "inLanguage": "es", "description": "1 folios de Folio 13 sobre estafas históricas: historias reales que parecen inventadas, con fuentes."}</script>
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=IBM+Plex+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Special+Elite&display=swap">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests; object-src 'none'; base-uri 'self'; form-action 'self' https://tally.so">
+<link rel="stylesheet" href="../fuentes/fuentes.css">
 <style>
 :root { --fondo:#0A0807; --tarjeta:#14100E; --tarjeta-2:#1D1714; --borde:rgba(235,221,191,.09); --borde-2:rgba(235,221,191,.2);
         --texto:#EBDDBF; --texto-2:#C9BA9B; --texto-3:#857A69; --oro:#C8A04A; --rojo:#D2463C; --sangre:#7A1610;
@@ -295,6 +296,13 @@ header nav a:hover { color:#fff; }
 .reproductor { position:relative; width:100%; aspect-ratio:16/9; overflow:hidden; background:#000; border-radius:var(--radio); box-shadow:0 30px 80px -30px rgba(0,0,0,.95), 0 0 0 1px var(--borde); }
 .reproductor.short { max-width:340px; aspect-ratio:9/16; margin:0 auto; }
 .reproductor iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+.cargar { position:absolute; inset:0; width:100%; height:100%; border:0; padding:16px; cursor:pointer; color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; background:#000 center/cover no-repeat; font:inherit; text-align:center; }
+.cargar::before { content:''; position:absolute; inset:0; background:rgba(0,0,0,.55); }
+.cargar > * { position:relative; }
+.cargar .play { width:68px; height:68px; border-radius:50%; background:var(--rojo); display:grid; place-items:center; font-size:26px; }
+.cargar small, .cargar-form small { font-size:12px; opacity:.85; max-width:40ch; line-height:1.4; }
+.cargar small a { color:#fff; }
+.cargar-form { display:flex; flex-direction:column; align-items:flex-start; gap:8px; padding:18px; border:1px dashed var(--borde); border-radius:var(--radio); }
 .ver-yt { margin-top:10px; text-align:center; font-size:14px; }
 .bloque { margin-top:40px; }
 .bloque h2 { font-weight:700; font-size:29px; margin-bottom:14px; line-height:1.15; }
@@ -726,7 +734,26 @@ else t='Felices fiestas. Los folios siguen abiertos.';c.textContent=t;})();</scr
   });
 })();
 </script>
-
+<script>
+document.addEventListener('click', function (ev) {
+  var b = ev.target.closest('.cargar');
+  if (b && !ev.target.closest('a')) {
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.yt + '?autoplay=1';
+    f.title = b.dataset.titulo; f.allowFullscreen = true;
+    f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    b.replaceWith(f); return;
+  }
+  var c = ev.target.closest('.cargar-form button');
+  if (c) {
+    var d = c.parentNode, i = document.createElement('iframe');
+    i.className = 'formulario'; i.src = d.dataset.tally; i.width = '100%'; i.height = d.dataset.alto;
+    i.title = d.dataset.titulo; i.setAttribute('frameborder', '0');
+    d.replaceWith(i);
+    if (!window.Tally) { var s = document.createElement('script'); s.src = 'https://tally.so/widgets/embed.js'; document.body.appendChild(s); }
+  }
+});
+</script>
 <script>
 (function () {
   var enlaces = document.querySelectorAll('a.amz[data-amz]');

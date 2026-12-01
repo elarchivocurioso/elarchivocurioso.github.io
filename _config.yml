@@ -1,0 +1,2 @@
+# Lo genera web.py. Archivos internos que no se publican en la web.
+exclude: [web.py, seo_revision.py, __pycache__, datos, enlaces.json, borradores, "*.py", "*.pyc"]
