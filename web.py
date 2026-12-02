@@ -2806,7 +2806,7 @@ PAGINAS_LEGALES = (("aviso-legal", "Aviso legal", "Titular de Folio 13, condicio
 
 def pagina_legal(nombre: str, titulo: str, descripcion: str, canal: dict) -> str:
     texto = (LEGAL / f"{nombre}.html").read_text(encoding="utf-8")
-    cuerpo = re.search(r"<main.*</main>", texto, re.S).group(0)
+    cuerpo = re.search(r"<main class=.*</main>", texto, re.S).group(0)   # sin los comentarios de arriba
     assert "[" + "NOMBRE" not in cuerpo and "[" + "NIF" not in cuerpo, f"Quedan huecos en Legal/{nombre}.html"
     return pagina(f"{titulo} · {MARCA}", cuerpo, canal, descripcion=descripcion, ruta=f"{nombre}.html")
 
