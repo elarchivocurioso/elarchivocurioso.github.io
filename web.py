@@ -2889,6 +2889,8 @@ def generar() -> int:
     dir_min.mkdir()
     usados: set[str] = set()
     for e in visibles:
+        # Las notas internas de programación que desde_guion copia de «Datos comprobados» no son datos del folio
+        e["curiosidades"] = [c for c in e.get("curiosidades", []) if not c.startswith("Fecha prevista de publicación")]
         s = e.get("slug") or slug(e["titulo"])
         while s in usados:
             s += "-" + (e.get("youtube") or e.get("num") or "x")[:4].lower()
