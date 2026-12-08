@@ -14044,6 +14044,44 @@
       ],
       "num": "S264",
       "fecha": "2026-12-08T19:00"
+    },
+    {
+      "youtube": "6bjWcrz1nWA",
+      "tipo": "short",
+      "titulo": "El coche de Sarajevo giró donde no debía",
+      "epoca": "28 de junio de 1914",
+      "lugar": "Sarajevo (Bosnia y Herzegovina)",
+      "tematica": "crimenes",
+      "resumen": "Su último día, parte 2 de 3. Nadie había explicado el cambio de ruta al primer coche. Junto al puente Latino gira, el del archiduque lo sigue y se para delante de Gavrilo Princip.",
+      "curiosidades": [
+        "Salían del ayuntamiento para ver a los heridos de la bomba.",
+        "Junto al puente Latino, el primer coche giró a la derecha y el del archiduque lo siguió; alguien gritó que se habían equivocado y el coche frenó.",
+        "Allí estaba Gavrilo Princip, un estudiante de 19 años que esperaba en la ruta de la mañana. Disparó dos veces.",
+        "Mito: que acababa de comprarse un bocadillo. Ninguna fuente de la época lo dice."
+      ],
+      "etiquetas": [
+        "Siglo XX",
+        "Su último día",
+        "Primera Guerra Mundial",
+        "Atentado de Sarajevo"
+      ],
+      "titulo_seo": "El giro equivocado de Sarajevo y el mito del bocadillo de Princip",
+      "fuentes": [
+        {
+          "titulo": "Britannica, Princip",
+          "url": "https://www.britannica.com/biography/Gavrilo-Princip"
+        },
+        {
+          "titulo": "Smithsonian Magazine",
+          "url": "https://www.smithsonianmag.com/history/gavrilo-princips-sandwich-79480741/"
+        },
+        {
+          "titulo": "Mike Dash",
+          "url": "https://mikedashhistory.com/2011/09/15/gavrilo-princips-sandwich/"
+        }
+      ],
+      "num": "S272",
+      "fecha": "2026-12-08T21:00"
     }
   ]
 }
