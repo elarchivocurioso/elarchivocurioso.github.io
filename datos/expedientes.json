@@ -14009,6 +14009,41 @@
       ],
       "num": "S279",
       "fecha": "2026-12-06T22:00"
+    },
+    {
+      "youtube": "ZwWctDj05GU",
+      "tipo": "short",
+      "titulo": "MUSEO IMPOSIBLE Nº 2: el disco de Nebra",
+      "epoca": "Edad del Bronce (fecha discutida); hallado en 1999",
+      "lugar": "Nebra (Alemania); hoy en el Museo de Prehistoria de Halle",
+      "tematica": "robos",
+      "resumen": "Dos hombres con detector de metales sacaron de noche un disco de bronce y oro y lo vendieron en el mercado negro. Tiene un sol, una luna y siete estrellas, y su edad sigue discutida.",
+      "curiosidades": [
+        "Se halló en 1999, de noche y a escondidas; lo dañaron con el pico.",
+        "Tres años después, en Suiza, el comprador resultó ser el arqueólogo jefe de la región, que iba con la policía.",
+        "Muestra un sol, una luna y siete estrellas, probablemente las Pléyades.",
+        "Si tiene unos 3.600 años, sería la imagen del cielo más antigua. Un estudio de 2020 dice que es mil años más joven; el museo lo niega."
+      ],
+      "etiquetas": [
+        "Prehistoria",
+        "Edad del Bronce",
+        "El museo imposible",
+        "Astronomía"
+      ],
+      "titulo_seo": "El disco celeste de Nebra: expolio, rescate y la pelea por su fecha",
+      "tematica_alt": "mitos",
+      "fuentes": [
+        {
+          "titulo": "Artnet, sobre el debate de la fecha",
+          "url": "https://news.artnet.com/art-world/debate-nebra-sky-disk-intensifies-1938104"
+        },
+        {
+          "titulo": "Deccan Herald / The New York Times",
+          "url": "https://deccanherald.com/science/a-bitter-archaeological-feud-over-an-ancient-vision-of-the-cosmos-940674.html"
+        }
+      ],
+      "num": "S264",
+      "fecha": "2026-12-08T19:00"
     }
   ]
 }

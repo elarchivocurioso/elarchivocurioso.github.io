@@ -19,6 +19,7 @@ Folio 13 (antes El Archivo Curioso) es una web en español de historias reales q
 
 ## Folios
 
+- [El disco celeste de Nebra: expolio, rescate y la pelea por su fecha](https://folio13.com/expedientes/museo-imposible-no-2-el-disco-de-nebra.html) (Nebra (Alemania); hoy en el Museo de Prehistoria de Halle, Edad del Bronce (fecha discutida); hallado en 1999) · Robos y golpes: Dos hombres con detector de metales sacaron de noche un disco de bronce y oro y lo vendieron en el mercado negro. Tiene un sol, una luna y siete estrellas, y su edad sigue discutida.
 - [Sofía Chotek, la mujer que iba al lado de Francisco Fernando en Sarajevo](https://folio13.com/expedientes/ella-no-tenia-que-ir-en-el-coche-de-sarajevo.html) (Sarajevo (Bosnia y Herzegovina), 28 de junio de 1914) · Crímenes del pasado: Su último día, parte 1 de 3. Sofía Chotek casi nunca podía ir al lado de su marido, el heredero Francisco Fernando. En Sarajevo sí, porque él iba como jefe del ejército. Por la mañana, una bomba estalla en el coche de detrás.
 - [El caso Prim, 150 años después: el sumario, la momia y el informe de 2014](https://folio13.com/expedientes/su-ultimo-dia-el-caso-prim-sigue-abierto.html) (Madrid y Reus (España), 1870–1878; Comisión Prim, 2012; informe forense, 2014) · Crímenes del pasado: Su último día, parte 3 de 3. El sumario del asesinato de Prim se cerró sin culpables hacia 1878. En 2012 una comisión dijo que pudo morir de otra forma; en 2014, forenses de dos universidades concluyeron lo contrario.
 - [Cómo murió Tycho Brahe: el banquete, el mercurio y la nariz de latón](https://folio13.com/expedientes/tycho-brahe-murio-por-no-ir-al-bano.html) (Praga (Chequia) y Rostock (Alemania), 1566–1601; exhumaciones de 1901 y 2010) · Mitos desmontados: Según Kepler, Tycho Brahe no se levantó de la mesa en un banquete en Praga por educación y murió once días después. Su tumba se abrió en 1901 y en 2010: lo que dijeron los análisis sobre el mercurio y su nariz de metal.
@@ -169,6 +170,7 @@ Folio 13 (antes El Archivo Curioso) es una web en español de historias reales q
 - [Misterios de la historia](https://folio13.com/temas/misterios-de-la-historia.html)
 - [Mitos de la historia](https://folio13.com/temas/mitos-de-la-historia.html)
 - [Nacimiento del cine](https://folio13.com/temas/nacimiento-del-cine.html)
+- [Prehistoria](https://folio13.com/temas/prehistoria.html)
 - [Primera Guerra Mundial](https://folio13.com/temas/primera-guerra-mundial.html)
 - [Segunda Guerra Mundial](https://folio13.com/temas/segunda-guerra-mundial.html)
 - [Siglo XII](https://folio13.com/temas/siglo-xii.html)
