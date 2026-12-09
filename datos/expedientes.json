@@ -14091,6 +14091,107 @@
       "fecha": "2026-12-08T23:30",
       "num": "S211",
       "de": "A009"
+    },
+    {
+      "youtube": "MkPfEODiiHI",
+      "tipo": "short",
+      "titulo": "Quería parar la guerra. Le quedaban horas",
+      "epoca": "31 de julio de 1914",
+      "lugar": "París (Francia)",
+      "tematica": "crimenes",
+      "resumen": "Su último día, parte 1 de 3. El 31 de julio de 1914 Jean Jaurès, el líder socialista más famoso de Francia, intenta que Europa no entre en guerra. Esa noche baja a cenar al Café du Croissant y se sienta junto a una ventana abierta.",
+      "curiosidades": [
+        "Esa tarde fue al Ministerio de Exteriores a pedir calma, sin conseguirlo.",
+        "Volvió a su periódico, L'Humanité, para escribir el artículo del día siguiente: otra llamada a la paz.",
+        "Cenó en el Café du Croissant, sentado de espaldas a la calle junto a una ventana abierta; le dispararon desde fuera hacia las 21:40.",
+        "Al día siguiente, Francia llamó a filas a su ejército."
+      ],
+      "etiquetas": [
+        "Siglo XX",
+        "Su último día",
+        "Primera Guerra Mundial",
+        "Crímenes históricos"
+      ],
+      "titulo_seo": "El asesinato de Jean Jaurès en el Café du Croissant (31 de julio de 1914)",
+      "fuentes": [
+        {
+          "titulo": "Council on Foreign Relations, «The assassination of Jean Jaurès»",
+          "url": "https://www.cfr.org/blog/twe-remembers-assassination-jean-jaures"
+        },
+        {
+          "titulo": "Hérodote, «31 juillet 1914»",
+          "url": "https://www.herodote.net/31_juillet_1914-evenement-19140731.php"
+        },
+        {
+          "titulo": "Literary Hub, sobre su último día",
+          "url": "https://lithub.com/iconic-socialist-jean-jaures-tried-to-keep-france-out-of-wwi-it-cost-him-his-life/"
+        },
+        {
+          "titulo": "Assemblée nationale, cronología de Jaurès",
+          "url": "https://www2.assemblee-nationale.fr/decouvrir-l-assemblee/histoire/1914-1918/hommage-a-jean-jaures/elements-biographiques/chronologie"
+        }
+      ],
+      "num": "S265",
+      "fecha": "2026-12-09T19:00"
+    },
+    {
+      "youtube": "9stFaol8wMw",
+      "tipo": "short",
+      "titulo": "A Francisco Fernando no lo enterraron en Viena",
+      "epoca": "1914–1918",
+      "lugar": "Sarajevo, Viena y Artstetten (Austria)",
+      "tematica": "crimenes",
+      "resumen": "Su último día, parte 3 de 3. A Sofía no la querían en la cripta de los Habsburgo, así que Francisco Fernando había mandado hacer otra en su castillo de Artstetten. Allí los enterraron juntos.",
+      "curiosidades": [
+        "El funeral en Viena fue corto y casi privado.",
+        "Los enterraron juntos en la cripta del castillo de Artstetten.",
+        "Un mes justo después, Austria-Hungría declaró la guerra a Serbia.",
+        "Princip tenía menos de veinte años y no podían condenarlo a muerte: le cayeron veinte años de cárcel. Murió preso, de tuberculosis, antes de que acabara la guerra.",
+        "El coche está en un museo de Viena. Su matrícula, A III 118, se lee a veces como «armisticio, 11-11-18»: es pura casualidad."
+      ],
+      "etiquetas": [
+        "Siglo XX",
+        "Su último día",
+        "Primera Guerra Mundial",
+        "Atentado de Sarajevo"
+      ],
+      "titulo_seo": "Artstetten: por qué Francisco Fernando y Sofía no están en la cripta de Viena",
+      "fuentes": [
+        {
+          "titulo": "habsburger.net, Artstetten",
+          "url": "https://habsburger.net/en/chapter/sarajevo-artstetten-franz-ferdinands-final-resting-place"
+        },
+        {
+          "titulo": "Castillo de Artstetten",
+          "url": "https://www.schloss-artstetten.at/?p=1672"
+        },
+        {
+          "titulo": "Wikipedia, Artstetten",
+          "url": "https://en.wikipedia.org/wiki/Artstetten_Castle"
+        },
+        {
+          "titulo": "Britannica",
+          "url": "https://www.britannica.com/biography/Franz-Ferdinand-Archduke-of-Austria-Este"
+        },
+        {
+          "titulo": "Britannica, Princip",
+          "url": "https://www.britannica.com/biography/Gavrilo-Princip"
+        },
+        {
+          "titulo": "Encyclopedia.com",
+          "url": "https://encyclopedia.com/people/history/yugoslavian-history-biographies/gavrilo-princip"
+        },
+        {
+          "titulo": "Wikipedia, Gräf & Stift",
+          "url": "https://en.wikipedia.org/wiki/Gr%C3%A4f_%26_Stift"
+        },
+        {
+          "titulo": "Great War Forum",
+          "url": "https://www.greatwarforum.org/topic/274183-the-sarajevo-car-from-heeresgeschichtliches-museum-vienna/"
+        }
+      ],
+      "num": "S273",
+      "fecha": "2026-12-09T21:00"
     }
   ]
 }
