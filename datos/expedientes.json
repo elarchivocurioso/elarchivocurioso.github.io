@@ -14246,6 +14246,49 @@
       ],
       "num": "S266",
       "fecha": "2026-12-10T19:00"
+    },
+    {
+      "youtube": "CHaS9vu2-JM",
+      "tipo": "short",
+      "titulo": "Alguien pirateó la tele en 1987 y no lo pillaron",
+      "epoca": "22 de noviembre de 1987",
+      "lugar": "Chicago (Estados Unidos)",
+      "tematica": "paranormal",
+      "resumen": "En 1987 alguien con una máscara de Max Headroom se coló dos veces en la señal de dos cadenas de Chicago. Lo investigaron el Gobierno y el FBI, y casi cuarenta años después nadie sabe quién fue.",
+      "curiosidades": [
+        "La primera vez cortó las noticias durante unos treinta segundos, sin sonido, delante de una plancha de metal.",
+        "Dos horas después volvió en otra cadena, en mitad de Doctor Who, esta vez con sonido.",
+        "Max Headroom era un personaje famoso de la tele, presentado como hecho por ordenador.",
+        "Nunca se identificó a los autores."
+      ],
+      "etiquetas": [
+        "Siglo XX",
+        "Existió de verdad",
+        "Leyendas de internet",
+        "Misterios sin resolver"
+      ],
+      "titulo_seo": "El incidente de Max Headroom (Chicago, 1987): el pirateo de televisión sin resolver",
+      "tematica_alt": "mitos",
+      "fuentes": [
+        {
+          "titulo": "WTTW, 2017",
+          "url": "https://news.wttw.com/2017/11/21/30-years-later-notorious-max-headroom-incident-remains-mystery"
+        },
+        {
+          "titulo": "WGN-TV, 2017",
+          "url": "https://wgntv.com/news/30-years-later-max-headroom-hijack-mystery-remains-unsolved/"
+        },
+        {
+          "titulo": "WBUR, Endless Thread",
+          "url": "https://www.wbur.org/endlessthread/2022/01/07/encore-max-headroom"
+        },
+        {
+          "titulo": "Historic Mysteries",
+          "url": "https://www.historicmysteries.com/unexplained-mysteries/max-headroom-incident/40200/"
+        }
+      ],
+      "num": "S274",
+      "fecha": "2026-12-10T21:00"
     }
   ]
 }
