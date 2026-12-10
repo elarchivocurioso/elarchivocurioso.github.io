@@ -14210,6 +14210,42 @@
       "fecha": "2026-12-09T23:30",
       "num": "S212",
       "de": "A009"
+    },
+    {
+      "youtube": "cNU9lW9QhdY",
+      "tipo": "short",
+      "titulo": "MUSEO IMPOSIBLE Nº 1: la máquina de Anticitera",
+      "epoca": "Siglo II o I a. C. (discutido); hallada en 1900",
+      "lugar": "Anticitera (Grecia); hoy en el Museo Arqueológico Nacional de Atenas",
+      "tematica": "mitos",
+      "resumen": "Unos buscadores de esponjas hallaron un barco hundido hace unos dos mil años. Dentro había un mecanismo de bronce con al menos treinta engranajes que predecía eclipses.",
+      "curiosidades": [
+        "Al principio nadie hizo caso al trozo de bronce; un año después alguien vio dentro una rueda dentada.",
+        "Tenía al menos treinta engranajes y, con una manivela, mostraba el sol y la luna, predecía eclipses y marcaba los Juegos Olímpicos.",
+        "Discutido: se fecha hacia el siglo II o I a. C., según la fuente.",
+        "No se vuelve a ver nada tan complicado en Europa hasta los relojes de catedral, unos 1.400 años después.",
+        "Se conserva en 82 fragmentos en Atenas."
+      ],
+      "etiquetas": [
+        "Edad Antigua",
+        "Grecia antigua",
+        "El museo imposible",
+        "Inventos"
+      ],
+      "titulo_seo": "El mecanismo de Anticitera: el «ordenador» griego de hace 2.000 años",
+      "tematica_alt": "paranormal",
+      "fuentes": [
+        {
+          "titulo": "History.com, «Antikythera mechanism»",
+          "url": "https://history.com/news/antikythera-mechanism-ancient-computer-secrets"
+        },
+        {
+          "titulo": "National Geographic",
+          "url": "https://www.nationalgeographic.com/premium/article/ancient-shipwreck-antikythera-dial-destainy"
+        }
+      ],
+      "num": "S266",
+      "fecha": "2026-12-10T19:00"
     }
   ]
 }

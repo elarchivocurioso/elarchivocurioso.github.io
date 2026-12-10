@@ -19,6 +19,7 @@ Folio 13 (antes El Archivo Curioso) es una web en español de historias reales q
 
 ## Folios
 
+- [El mecanismo de Anticitera: el «ordenador» griego de hace 2.000 años](https://folio13.com/expedientes/museo-imposible-no-1-la-maquina-de-anticitera.html) (Anticitera (Grecia); hoy en el Museo Arqueológico Nacional de Atenas, Siglo II o I a. C. (discutido); hallada en 1900) · Mitos desmontados: Unos buscadores de esponjas hallaron un barco hundido hace unos dos mil años. Dentro había un mecanismo de bronce con al menos treinta engranajes que predecía eclipses.
 - [Artstetten: por qué Francisco Fernando y Sofía no están en la cripta de Viena](https://folio13.com/expedientes/a-francisco-fernando-no-lo-enterraron-en-viena.html) (Sarajevo, Viena y Artstetten (Austria), 1914–1918) · Crímenes del pasado: Su último día, parte 3 de 3. A Sofía no la querían en la cripta de los Habsburgo, así que Francisco Fernando había mandado hacer otra en su castillo de Artstetten. Allí los enterraron juntos.
 - [El asesinato de Jean Jaurès en el Café du Croissant (31 de julio de 1914)](https://folio13.com/expedientes/queria-parar-la-guerra-le-quedaban-horas.html) (París (Francia), 31 de julio de 1914) · Crímenes del pasado: Su último día, parte 1 de 3. El 31 de julio de 1914 Jean Jaurès, el líder socialista más famoso de Francia, intenta que Europa no entre en guerra. Esa noche baja a cenar al Café du Croissant y se sienta junto a una ventana abierta.
 - [El giro equivocado de Sarajevo y el mito del bocadillo de Princip](https://folio13.com/expedientes/el-coche-de-sarajevo-giro-donde-no-debia.html) (Sarajevo (Bosnia y Herzegovina), 28 de junio de 1914) · Crímenes del pasado: Su último día, parte 2 de 3. Nadie había explicado el cambio de ruta al primer coche. Junto al puente Latino gira, el del archiduque lo sigue y se para delante de Gavrilo Princip.
@@ -163,6 +164,7 @@ Folio 13 (antes El Archivo Curioso) es una web en español de historias reales q
 - [Historia de la medicina](https://folio13.com/temas/historia-de-la-medicina.html)
 - [Historias de miedo](https://folio13.com/temas/historias-de-miedo.html)
 - [Imperio romano](https://folio13.com/temas/imperio-romano.html)
+- [Inventos](https://folio13.com/temas/inventos.html)
 - [Juan Prim](https://folio13.com/temas/juan-prim.html)
 - [La llegada de un tren](https://folio13.com/temas/la-llegada-de-un-tren.html)
 - [Leyendas de internet](https://folio13.com/temas/leyendas-de-internet.html)
