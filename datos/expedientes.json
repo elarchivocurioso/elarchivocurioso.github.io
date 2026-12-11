@@ -14289,6 +14289,52 @@
       ],
       "num": "S274",
       "fecha": "2026-12-10T21:00"
+    },
+    {
+      "youtube": "gtEDJ0Ner7g",
+      "tipo": "short",
+      "titulo": "SU ÚLTIMO DÍA: la guerra que Jaurès no paró",
+      "epoca": "31 de julio – 4 de agosto de 1914",
+      "lugar": "París (Francia)",
+      "tematica": "crimenes",
+      "resumen": "Su último día, parte 2 de 3. Detienen al agresor de Jaurès allí mismo. En tres días Francia moviliza, Alemania le declara la guerra y los socialistas votan los créditos de guerra el mismo día del entierro.",
+      "curiosidades": [
+        "El agresor, Raoul Villain, de 29 años, era un joven nacionalista que veía a Jaurès como un traidor.",
+        "Al día siguiente Francia movilizó; dos días después Alemania le declaró la guerra.",
+        "El 4 de agosto por la mañana París enterró a Jaurès; ante su tumba un sindicalista pidió unidad para defender el país. Discutido: el tono exacto de ese discurso.",
+        "Esa misma tarde, en el Parlamento, todos los socialistas votaron el dinero para la guerra."
+      ],
+      "etiquetas": [
+        "Siglo XX",
+        "Su último día",
+        "Primera Guerra Mundial",
+        "Crímenes históricos"
+      ],
+      "titulo_seo": "Tras la muerte de Jaurès: la guerra que llegó en tres días (agosto de 1914)",
+      "fuentes": [
+        {
+          "titulo": "Chemins de mémoire (Gobierno de Francia), «Raoul Villain»",
+          "url": "https://www.cheminsdememoire.gouv.fr/en/raoul-villain"
+        },
+        {
+          "titulo": "Jacques Droz, en marxists.org",
+          "url": "https://www.marxists.org/francais/general/droz/works/00/16_4.htm"
+        },
+        {
+          "titulo": "Paperblog / L’Humanité, 4 de agosto de 1914",
+          "url": "https://www.paperblog.fr/7242248/4-aout-1914-la-guerre-generale-est-declaree-le-jour-ou-la-france-enterre-jaures/"
+        },
+        {
+          "titulo": "Assemblée nationale, cronología de Jaurès",
+          "url": "https://www2.assemblee-nationale.fr/decouvrir-l-assemblee/histoire/1914-1918/hommage-a-jean-jaures/elements-biographiques/chronologie"
+        },
+        {
+          "titulo": "Hérodote, «31 juillet 1914»",
+          "url": "https://www.herodote.net/31_juillet_1914-evenement-19140731.php"
+        }
+      ],
+      "num": "S267",
+      "fecha": "2026-12-11T19:00"
     }
   ]
 }
