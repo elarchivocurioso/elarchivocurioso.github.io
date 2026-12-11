@@ -19,6 +19,7 @@ Folio 13 (antes El Archivo Curioso) es una web en español de historias reales q
 
 ## Folios
 
+- [Estaciones de números: las radios de espías que siguen emitiendo](https://folio13.com/expedientes/hay-radios-que-solo-leen-numeros-y-todavia-emiten.html) (Onda corta; juicios de espionaje en Estados Unidos, Guerra Fría – hoy) · Paranormal y leyendas: Radios de onda corta en las que una voz lee grupos de cinco cifras, sin música ni explicación. No es una leyenda: en juicios de espionaje en Estados Unidos se explicó cómo las usaban los espías.
 - [Tras la muerte de Jaurès: la guerra que llegó en tres días (agosto de 1914)](https://folio13.com/expedientes/su-ultimo-dia-la-guerra-que-jaures-no-paro.html) (París (Francia), 31 de julio – 4 de agosto de 1914) · Crímenes del pasado: Su último día, parte 2 de 3. Detienen al agresor de Jaurès allí mismo. En tres días Francia moviliza, Alemania le declara la guerra y los socialistas votan los créditos de guerra el mismo día del entierro.
 - [El incidente de Max Headroom (Chicago, 1987): el pirateo de televisión sin resolver](https://folio13.com/expedientes/alguien-pirateo-la-tele-en-1987-y-no-lo-pillaron.html) (Chicago (Estados Unidos), 22 de noviembre de 1987) · Paranormal y leyendas: En 1987 alguien con una máscara de Max Headroom se coló dos veces en la señal de dos cadenas de Chicago. Lo investigaron el Gobierno y el FBI, y casi cuarenta años después nadie sabe quién fue.
 - [El mecanismo de Anticitera: el «ordenador» griego de hace 2.000 años](https://folio13.com/expedientes/museo-imposible-no-1-la-maquina-de-anticitera.html) (Anticitera (Grecia); hoy en el Museo Arqueológico Nacional de Atenas, Siglo II o I a. C. (discutido); hallada en 1900) · Mitos desmontados: Unos buscadores de esponjas hallaron un barco hundido hace unos dos mil años. Dentro había un mecanismo de bronce con al menos treinta engranajes que predecía eclipses.
@@ -158,6 +159,7 @@ Folio 13 (antes El Archivo Curioso) es una web en español de historias reales q
 - [Error judicial](https://folio13.com/temas/error-judicial.html)
 - [Espada en la roca](https://folio13.com/temas/espada-en-la-roca.html)
 - [Estafas históricas](https://folio13.com/temas/estafas-historicas.html)
+- [Existió de verdad](https://folio13.com/temas/existio-de-verdad.html)
 - [Fall River](https://folio13.com/temas/fall-river.html)
 - [George A. Romero](https://folio13.com/temas/george-a-romero.html)
 - [Gioconda](https://folio13.com/temas/gioconda.html)
@@ -176,6 +178,7 @@ Folio 13 (antes El Archivo Curioso) es una web en español de historias reales q
 - [Lord Carnarvon](https://folio13.com/temas/lord-carnarvon.html)
 - [Louvre](https://folio13.com/temas/louvre.html)
 - [Misterios de la historia](https://folio13.com/temas/misterios-de-la-historia.html)
+- [Misterios sin resolver](https://folio13.com/temas/misterios-sin-resolver.html)
 - [Mitos de la historia](https://folio13.com/temas/mitos-de-la-historia.html)
 - [Nacimiento del cine](https://folio13.com/temas/nacimiento-del-cine.html)
 - [Prehistoria](https://folio13.com/temas/prehistoria.html)
