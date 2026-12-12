@@ -14398,6 +14398,40 @@
       ],
       "num": "S275",
       "fecha": "2026-12-11T21:00"
+    },
+    {
+      "youtube": "8L5Ar5LrPb8",
+      "tipo": "short",
+      "titulo": "El canal de YouTube con vídeos que nadie entendía",
+      "epoca": "2013–2014",
+      "lugar": "YouTube",
+      "tematica": "paranormal",
+      "resumen": "Un canal de YouTube subía decenas de miles de vídeos de once segundos con un rectángulo rojo, uno azul y un pitido. En 2014 YouTube confirmó que era suyo: eran pruebas de calidad.",
+      "curiosidades": [
+        "Los vídeos eran siempre iguales: los rectángulos cambiaban de sitio, sin una sola palabra.",
+        "Se habló de mensajes para espías, de una inteligencia artificial y hasta de extraterrestres.",
+        "Un bloguero italiano siguió el rastro de las cuentas hasta Google.",
+        "En junio de 2014 YouTube confirmó que era suyo: subían un vídeo y miraban cuánta calidad perdía."
+      ],
+      "etiquetas": [
+        "Siglo XXI",
+        "Existió de verdad",
+        "Leyendas de internet"
+      ],
+      "titulo_seo": "Webdriver Torso: el canal misterioso de YouTube que era el propio YouTube",
+      "tematica_alt": "mitos",
+      "fuentes": [
+        {
+          "titulo": "Engadget, 2014",
+          "url": "https://www.engadget.com/2014-06-06-this-is-the-truth-behind-webdriver-torso.html"
+        },
+        {
+          "titulo": "Boing Boing",
+          "url": "https://boingboing.net/2026/06/05/the-youtube-channel-with-77000-videos-of-red-and-blue-rectangles.html"
+        }
+      ],
+      "num": "S276",
+      "fecha": "2026-12-12T21:00"
     }
   ]
 }

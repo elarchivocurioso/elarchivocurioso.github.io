@@ -2,6 +2,27 @@
 
 > Parece inventado. Está documentado. Fuente: https://folio13.com/ · Cada caso enlaza a su página, que es la que conviene citar.
 
+## Webdriver Torso: el canal misterioso de YouTube que era el propio YouTube
+
+Página: https://folio13.com/expedientes/el-canal-de-youtube-con-videos-que-nadie-entendia.html
+Temática: Paranormal y leyendas
+Lugar: YouTube
+Época: 2013–2014
+
+Un canal de YouTube subía decenas de miles de vídeos de once segundos con un rectángulo rojo, uno azul y un pitido. En 2014 YouTube confirmó que era suyo: eran pruebas de calidad.
+
+### Curiosidades
+
+- Los vídeos eran siempre iguales: los rectángulos cambiaban de sitio, sin una sola palabra.
+- Se habló de mensajes para espías, de una inteligencia artificial y hasta de extraterrestres.
+- Un bloguero italiano siguió el rastro de las cuentas hasta Google.
+- En junio de 2014 YouTube confirmó que era suyo: subían un vídeo y miraban cuánta calidad perdía.
+
+### Fuentes
+
+- [1] Engadget, 2014: https://www.engadget.com/2014-06-06-this-is-the-truth-behind-webdriver-torso.html
+- [2] Boing Boing: https://boingboing.net/2026/06/05/the-youtube-channel-with-77000-videos-of-red-and-blue-rectangles.html
+
 ## Estaciones de números: las radios de espías que siguen emitiendo
 
 Página: https://folio13.com/expedientes/hay-radios-que-solo-leen-numeros-y-todavia-emiten.html
