@@ -1,0 +1,21 @@
+{
+  "_nota": "Fichas por sección (bloque A del plan de seguidores, 14/12). Nombres confirmados por el MAIN de Folio. Entran los vídeos de 'videos' y los Shorts de Automatizacion/cola.json → shorts_publicados con el mismo 'seccion'. Solo públicos (oEmbed) y con expediente. Hasta 10, la página no sale con menos de 3.",
+  "secciones": [
+    {
+      "nombre": "Leyendas con algo de verdad",
+      "ruta": "leyendas-con-algo-de-verdad.html",
+      "descripcion": "Leyendas urbanas, creepypastas y misterios con su parte de verdad documentada: de dónde salen, qué pasó de verdad y qué se añadió después.",
+      "intro": "Cada leyenda tiene un origen. Aquí separamos lo que está documentado de lo que se fue añadiendo al contarla, con las fuentes debajo de cada vídeo.",
+      "videos": ["O0x6WEQJDZc", "qLVgeFaxA4k", "i4XV02eNUpc", "GQoFDYzTFtk", "-c3dJHMiKSg", "KXNPYsloW9s", "vK0i9aWOiBE"],
+      "anden": true
+    },
+    {
+      "nombre": "Lo que te contaron mal",
+      "ruta": "lo-que-te-contaron-mal.html",
+      "descripcion": "Historias que todo el mundo cuenta mal, explicadas con fuentes: lo que se repite, lo que pasó de verdad y de dónde salió el error.",
+      "intro": "Lo has oído mil veces y no es así. Cada vídeo explica de dónde salió el error y qué dicen las fuentes.",
+      "videos": [],
+      "anden": false
+    }
+  ]
+}

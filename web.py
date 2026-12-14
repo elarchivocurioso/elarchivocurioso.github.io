@@ -63,6 +63,7 @@ import subprocess
 import sys
 import time
 import unicodedata
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import date, datetime
@@ -444,6 +445,11 @@ header nav a:hover { color:#fff; }
 .faq h3 { font-size:19px; margin:18px 0 6px; }
 .reproductor { position:relative; width:100%; aspect-ratio:16/9; overflow:hidden; background:#000; border-radius:var(--radio); box-shadow:0 30px 80px -30px rgba(0,0,0,.95), 0 0 0 1px var(--borde); }
 .reproductor.short { max-width:340px; aspect-ratio:9/16; margin:0 auto; }
+.rejilla-videos { display:grid; gap:34px; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); }
+.video-seccion h2 { font-size:21px; line-height:1.25; margin:16px 0 6px; }
+.video-seccion h2 a { color:inherit; text-decoration:none; }
+.fuente-seccion { font-size:14px; color:var(--suave, #aaa); }
+.anden { margin-top:48px; border-left:4px solid #8b1e1e; padding:20px 22px; }
 .reproductor iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
 .cargar { position:absolute; inset:0; width:100%; height:100%; border:0; padding:16px; cursor:pointer; color:#fff; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; background:#000 center/cover no-repeat; font:inherit; text-align:center; }
 .cargar::before { content:''; position:absolute; inset:0; background:rgba(0,0,0,.55); }
@@ -2043,6 +2049,185 @@ def bloque_top(expedientes: list[dict], raiz: str = "", enlace: bool = False) ->
             f'<div class="fila-top">{"".join(ficha(e, raiz) for e in top)}</div>')
 
 
+SECCIONES_HECHAS: list[str] = []   # rutas de las fichas de sección escritas en esta pasada (para el sitemap)
+ANDEN_URL = "https://www.youtube.com/channel/UCitZumz5qhEv7YkEhx3JANg"
+
+
+def video_publico(id_: str, cache: dict) -> bool:
+    """oEmbed responde 200 solo si el vídeo es público. Se guarda 24 h en datos/videos_publicos.json, porque la web
+    se genera cada pocos minutos; si no hay red, vale lo último que se supo (y, si nunca se supo, no se pone)."""
+    hoy = datetime.now().strftime("%Y-%m-%d %H")
+    previo = cache.get(id_)
+    if previo and previo[0][:10] == hoy[:10]:
+        return previo[1]
+    try:
+        url = f"https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v={id_}"
+        with urllib.request.urlopen(url, timeout=10) as r:
+            publico = r.status == 200
+    except urllib.error.HTTPError:
+        publico = False
+    except (urllib.error.URLError, TimeoutError, OSError):
+        return bool(previo and previo[1])
+    cache[id_] = [hoy, publico]
+    return publico
+
+
+def pagina_seccion(sec: dict, lista: list[dict], canal: dict) -> str:
+    """Ficha de una sección: 5-10 vídeos con el reproductor de «clic para cargar», la fuente y el botón de suscribirse."""
+    ruta = sec["ruta"]
+    sub = f"{canal['youtube']}?sub_confirmation=1"
+    tarjetas = []
+    for e in lista:
+        img, _, _ = foto(e)
+        t = titulo_corto(e)
+        fuentes = " · ".join(f'<a href="{escape(f["url"])}" rel="noopener">{escape(f["titulo"])}</a>'
+                             for f in e.get("fuentes", [])[:3])
+        tarjetas.append(
+            f'<article class="video-seccion">{video_youtube(e["youtube"], t, img, "short" if e.get("tipo") == "short" else "video")}'
+            f'<h2><a href="expedientes/{e["_slug"]}.html">{escape(t)}</a></h2>'
+            f'<p class="nota">{escape(primera_frase(e.get("resumen", "")))}</p>'
+            + (f'<p class="fuente-seccion"><b>Fuentes:</b> {fuentes}</p>' if fuentes else "")
+            + f'<p><a href="expedientes/{e["_slug"]}.html">Leer la historia completa →</a></p></article>')
+    anden = ('<aside class="bloque anden"><h2>Ficción de terror: El Andén Oscuro</h2>'
+             '<p>Todo lo de arriba son leyendas con su parte de verdad documentada. Si lo que buscas es pasar miedo con '
+             'historias <b>inventadas</b>, El Andén Oscuro es un canal de relatos de terror de ficción: nada de lo que '
+             f'cuenta pasó de verdad.</p><p><a class="boton" href="{ANDEN_URL}" rel="noopener" target="_blank">'
+             'Ver El Andén Oscuro en YouTube</a></p></aside>') if sec.get("anden") else ""
+    otras = " · ".join(f'<a href="{o["ruta"]}">{escape(o["nombre"])}</a>' for o in SECCIONES_DATOS
+                       if o["ruta"] != ruta and o["ruta"] in SECCIONES_HECHAS)
+    cuerpo = f"""<main class="ancho seccion">
+<div class="sello-txt" style="margin-bottom:22px">Sección</div>
+<h1 style="font-family:'Playfair Display',serif; font-weight:900; font-size:clamp(34px,6vw,60px); line-height:1.08; max-width:20ch">{escape(sec["nombre"])}</h1>
+<div class="lectura" style="margin:22px 0 30px; max-width:720px"><p class="bloque" style="margin-top:0">{escape(sec["intro"])}</p>
+<p><a class="boton" href="{escape(sub)}" rel="noopener" target="_blank">▶ Suscribirme al canal</a></p></div>
+<div class="rejilla-videos">{"".join(tarjetas)}</div>
+{suscribirse(canal)}
+{anden}
+{f'<p class="nota" style="margin-top:30px">Otra sección: {otras}</p>' if otras else ""}
+</main>"""
+    jsonld = [{"@context": "https://schema.org", "@type": "CollectionPage", "name": sec["nombre"], "url": f"{URL}/{ruta}",
+               "inLanguage": "es", "description": sec["descripcion"],
+               "hasPart": [{"@type": "VideoObject", "name": titulo_corto(e),
+                            "embedUrl": f"https://www.youtube.com/embed/{e['youtube']}",
+                            "url": f"{URL}/expedientes/{e['_slug']}.html"} for e in lista]}]
+    return pagina(f"{sec['nombre']} · {canal['nombre']}", cuerpo, canal, ruta=ruta, descripcion=sec["descripcion"],
+                  jsonld=jsonld)
+
+
+SECCIONES_DATOS: list[dict] = []
+
+
+def escribir_secciones(listados: list[dict], canal: dict) -> None:
+    ruta = WEB / "datos" / "secciones.json"
+    if not ruta.exists():
+        return
+    SECCIONES_DATOS[:] = json.loads(ruta.read_text(encoding="utf-8-sig"))["secciones"]
+    cola_ruta = WEB.parent / "Automatizacion" / "cola.json"
+    shorts = json.loads(cola_ruta.read_text(encoding="utf-8-sig")).get("shorts_publicados", []) if cola_ruta.exists() else []
+    por_id = {e["youtube"]: e for e in listados if e.get("youtube")}
+    cache_ruta = WEB / "datos" / "videos_publicos.json"
+    cache = json.loads(cache_ruta.read_text(encoding="utf-8")) if cache_ruta.exists() else {}
+    elegidas = {}
+    for sec in SECCIONES_DATOS:
+        ids = [s.get("id", "") for s in shorts if s.get("seccion") == sec["nombre"]][::-1] + sec.get("videos", [])
+        lista, vistos = [], set()
+        for i in ids:
+            e = por_id.get(i)
+            if not e or i in vistos or not video_publico(i, cache):
+                continue
+            vistos.add(i)
+            lista.append(e)
+            if len(lista) == 10:
+                break
+        if len(lista) >= 3:
+            elegidas[sec["ruta"]] = (sec, lista)
+    cache_ruta.write_text(json.dumps(cache, ensure_ascii=False, indent=0), encoding="utf-8")
+    SECCIONES_HECHAS[:] = list(elegidas)
+    for sec, lista in elegidas.values():
+        (SALIDA / sec["ruta"]).write_text(pagina_seccion(sec, lista, canal), encoding="utf-8")
+    print(f"Secciones: " + (", ".join(f"{r} ({len(l)})" for r, (_, l) in elegidas.items()) or "ninguna con 3 vídeos"))
+
+
+CREDITOS_DIR = WEB.parent / "Automatizacion" / "creditos-largos"   # un <num>.md por largo (lo hace SUBIDAS)
+
+
+def licencia_enlace(lic: str) -> str:
+    """«CC BY-SA 3.0 de» → enlace a la licencia en creativecommons.org (si se reconoce); si no, el texto tal cual."""
+    m = re.fullmatch(r"CC (BY(?:-NC)?(?:-SA|-ND)?) (\d\.\d)(?: ([a-z]{2}))?", lic.strip())
+    if not m:
+        return escape(lic)
+    url = f"https://creativecommons.org/licenses/{m.group(1).lower()}/{m.group(2)}/" + (f"{m.group(3)}/" if m.group(3) else "")
+    return f'<a href="{url}" rel="noopener license">{escape(lic)}</a>'
+
+
+def leer_creditos(md: Path) -> dict:
+    """Lee Automatizacion/creditos-largos/<num>.md: título, vídeo, texto y, por Short, sus imágenes
+    (nombre, autor, licencia y enlace). Admite «autor (LICENCIA). URL» y «autor, LICENCIA (URL)»."""
+    lineas = md.read_text(encoding="utf-8-sig").splitlines()
+    datos = {"num": md.stem.upper(), "titulo": "", "video": "", "texto": "", "grupos": []}
+    for l in lineas:
+        if l.startswith("# "):
+            datos["titulo"] = l[2:].split("·", 1)[-1].strip()
+        elif l.startswith("Vídeo:"):
+            datos["video"] = l.split(":", 1)[1].strip()
+        elif l.startswith("## "):
+            m = re.match(r"## (.+?)\s*\((https?://\S+)\)\s*$", l)
+            datos["grupos"].append({"titulo": (m.group(1) if m else l[3:]).strip(), "url": m.group(2) if m else "",
+                                    "imagenes": []})
+        elif l.startswith("- ") and datos["grupos"]:
+            nombre, _, resto = l[2:].partition(": ")
+            i = resto.find("http")
+            url = resto[i:].strip().rstrip(".") if i >= 0 else ""
+            if url.count(")") > url.count("("):   # «autor, LICENCIA (URL)»: el último «)» no es de la URL
+                url = url[:-1]
+            resto = (resto[:i] if i >= 0 else resto).strip().rstrip("(").strip().rstrip(".")
+            m = re.search(r"(?:,\s*|\s*\()((?:CC0|CC [A-Z-]+ [\d.]+(?: [a-z]{2})?|[Dd]ominio público)[^()]*?)\)?$", resto)
+            lic = m.group(1).strip() if m else ""
+            autor = resto[:m.start()].strip() if m else resto
+            datos["grupos"][-1]["imagenes"].append({"nombre": nombre.strip(), "autor": autor, "licencia": lic, "url": url})
+        elif l.strip() and not datos["grupos"] and not l.startswith("#") and not l.startswith("Vídeo:"):
+            datos["texto"] += (" " if datos["texto"] else "") + l.strip()
+    return datos
+
+
+def pagina_creditos(d: dict, canal: dict) -> str:
+    ruta = f"creditos/{d['num'].lower()}.html"
+    grupos = []
+    for g in d["grupos"]:
+        items = "".join(
+            f'<li><a href="{escape(i["url"])}" rel="noopener">{escape(i["nombre"])}</a>, de {escape(i["autor"] or "autor desconocido")}'
+            + (f' · {licencia_enlace(i["licencia"])}' if i["licencia"] else "") + "</li>" for i in g["imagenes"])
+        cab = (f'<a href="{escape(g["url"])}" rel="noopener">{escape(g["titulo"])}</a>' if g["url"] else escape(g["titulo"]))
+        grupos.append(f'<h2 style="font-size:20px; margin:30px 0 10px">{cab}</h2><ul class="fuentes">{items}</ul>')
+    total = sum(len(g["imagenes"]) for g in d["grupos"])
+    video = (f'<p><a class="boton" href="{escape(d["video"])}" rel="noopener" target="_blank">▶ Ver el vídeo en YouTube</a></p>'
+             if d["video"] else "")
+    cuerpo = f"""<main class="ancho seccion lectura">
+<p class="nota"><a href="../index.html">Inicio</a> › Créditos de imágenes</p>
+<h1 style="font-size:clamp(28px,5vw,42px)">Créditos de las imágenes: {escape(d["titulo"])}</h1>
+<p class="bloque">{escape(d["texto"])}</p>
+<p class="nota">{total} imágenes con licencia Creative Commons, agrupadas por la parte del vídeo en la que salen. Cada
+nombre enlaza a la ficha original, con su autor y su licencia.</p>
+{video}
+{"".join(grupos)}
+</main>"""
+    return pagina(f"Créditos de imágenes · {d['titulo']} · {canal['nombre']}", cuerpo, canal, raiz="../", ruta=ruta,
+                  descripcion=f"Autor y licencia de las imágenes del vídeo «{d['titulo']}» de Folio 13.", indexar=False)
+
+
+def escribir_creditos(canal: dict) -> None:
+    if not CREDITOS_DIR.exists():
+        return
+    hechas = []
+    (SALIDA / "creditos").mkdir(exist_ok=True)
+    for md in sorted(CREDITOS_DIR.glob("[Aa][0-9]*.md")):
+        d = leer_creditos(md)
+        if d["grupos"]:
+            (SALIDA / "creditos" / f"{d['num'].lower()}.html").write_text(pagina_creditos(d, canal), encoding="utf-8")
+            hechas.append(d["num"])
+    print("Créditos: " + (", ".join(hechas) or "ninguno"))
+
+
 def pagina_miedo(expedientes: list[dict], canal: dict) -> str:
     ruta = "historias-de-miedo-reales.html"
     descripcion = ("Historias de miedo reales, documentadas y con fuentes: crímenes antiguos sin resolver, barcos fantasma, "
@@ -3080,6 +3265,8 @@ def generar() -> int:
     (SALIDA / "apoya.html").write_text(pagina_apoya(canal, listados), encoding="utf-8")
     de_miedo = [e for e in listados if es_de_miedo(e)]
     (SALIDA / "historias-de-miedo-reales.html").write_text(pagina_miedo(de_miedo, canal), encoding="utf-8")
+    escribir_secciones(listados, canal)
+    escribir_creditos(canal)
     if canal.get("legal_publicado"):
         for nombre, titulo, descripcion in PAGINAS_LEGALES:
             (SALIDA / f"{nombre}.html").write_text(pagina_legal(nombre, titulo, descripcion, canal), encoding="utf-8")
@@ -3150,6 +3337,7 @@ def generar() -> int:
     entradas.append((f"{URL}/temas/index.html", hoy))
     entradas.append((f"{URL}/apoya.html", hoy))
     entradas.append((f"{URL}/historias-de-miedo-reales.html", hoy))
+    entradas += [(f"{URL}/{r}", hoy) for r in SECCIONES_HECHAS]
     if canal.get("opiniones_form"):   # la página de opiniones no se anuncia hasta que exista el formulario
         entradas.append((f"{URL}/opiniones.html", hoy))
     if canal.get("historias_form"):
