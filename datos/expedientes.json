@@ -14540,6 +14540,58 @@
       ],
       "num": "S277",
       "fecha": "2026-12-13T21:00"
+    },
+    {
+      "youtube": "-z5qQBM1c9k",
+      "tipo": "short",
+      "titulo": "TOP 5 MITOS de la historia: ¿cuál te creías?",
+      "epoca": "De la Antigüedad al siglo XX",
+      "tematica": "mitos",
+      "resumen": "Cinco mitos de la historia que se repiten mucho: la Tierra plana medieval, el pulgar abajo de los gladiadores, el «que coman pasteles» de María Antonieta, Einstein suspendiendo matemáticas y el vomitorio romano.",
+      "curiosidades": [
+        "En la Edad Media se sabía que la Tierra era redonda; la idea de la Tierra plana la extendió un libro de 1828.",
+        "Los romanos hablaban de «pulgar girado», sin decir hacia dónde; el pulgar abajo lo popularizó un cuadro de 1872.",
+        "La frase «que coman pasteles» está en un libro escrito cuando María Antonieta era una niña.",
+        "Einstein no suspendía matemáticas: antes de los quince años ya dominaba el cálculo.",
+        "El vomitorio era la salida del público en el anfiteatro, no un sitio para vomitar."
+      ],
+      "etiquetas": [
+        "Top 10",
+        "Mitos de la historia"
+      ],
+      "titulo_seo": "5 mitos de la historia desmontados: Tierra plana, gladiadores, María Antonieta, Einstein y el vomitorio",
+      "fuentes": [
+        {
+          "titulo": "History.com, Colón y la Tierra redonda",
+          "url": "https://www.history.com/articles/christopher-columbus-never-set-out-to-prove-the-earth-was-round"
+        },
+        {
+          "titulo": "History Facts, la Tierra plana en la Edad Media",
+          "url": "https://historyfacts.com/science-industry/article/did-medieval-people-think-the-earth-was-flat/"
+        },
+        {
+          "titulo": "Phoenix Art Museum, «Pollice Verso»",
+          "url": "https://phxart.org/blog/pollice-verso/"
+        },
+        {
+          "titulo": "Britannica, «Let them eat cake»",
+          "url": "https://www.britannica.com/story/did-marie-antoinette-really-say-let-them-eat-cake"
+        },
+        {
+          "titulo": "Live Science",
+          "url": "https://www.livescience.com/let-the-eat-cake.html"
+        },
+        {
+          "titulo": "TIME, Einstein y las matemáticas",
+          "url": "https://content.time.com/time/specials/packages/article/0,28804,1936731_1936743_1936758,00.html"
+        },
+        {
+          "titulo": "Scientific American, el vomitorio",
+          "url": "https://www.scientificamerican.com/article/purging-the-myth-of-the-vomitorium/"
+        }
+      ],
+      "num": "S270",
+      "fecha": "2026-12-14T19:00"
     }
   ]
 }
