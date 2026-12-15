@@ -14592,6 +14592,53 @@
       ],
       "num": "S270",
       "fecha": "2026-12-14T19:00"
+    },
+    {
+      "youtube": "XuFS19WU14o",
+      "tipo": "short",
+      "titulo": "Esta piedra de Stonehenge viene de Escocia",
+      "epoca": "Hace unos 4.500 años; estudio de 2024",
+      "lugar": "Stonehenge (Wiltshire, Inglaterra) y noreste de Escocia",
+      "tematica": "mitos",
+      "resumen": "La Piedra del Altar, de unas seis toneladas, está en el centro de Stonehenge. Durante décadas se creyó galesa, pero un estudio de 2024 la sitúa en el noreste de Escocia, a más de 750 km.",
+      "curiosidades": [
+        "En 2024 un equipo analizó cristales diminutos de la piedra que guardan su edad; no coincidían con Gales, sino con el noreste de Escocia.",
+        "Pudo llegar hace unos 4.500 años, y no se sabe si por tierra o por mar.",
+        "Tampoco se sabe de qué lugar exacto salió: se buscó en las Orcadas y no es de allí.",
+        "Sigue en el centro de Stonehenge, donde la pusieron."
+      ],
+      "etiquetas": [
+        "Prehistoria",
+        "El museo imposible",
+        "Stonehenge",
+        "Ciencia"
+      ],
+      "titulo_seo": "La Piedra del Altar de Stonehenge viene de Escocia: lo que dijo el estudio de 2024",
+      "tematica_alt": "paranormal",
+      "fuentes": [
+        {
+          "titulo": "UCL",
+          "url": "https://www.ucl.ac.uk/news/2024/aug/stonehenge-altar-stone-came-scotland-not-wales"
+        },
+        {
+          "titulo": "Aberystwyth University",
+          "url": "https://aber.ac.uk/en/news/archive/2024/08/title-274690-en.html"
+        },
+        {
+          "titulo": "National Geographic",
+          "url": "https://www.nationalgeographic.com/science/article/stonehenge-altar-stone-scotland-origin"
+        },
+        {
+          "titulo": "Eos",
+          "url": "https://eos.org/articles/from-sandstone-basin-to-stonehenge-altar"
+        },
+        {
+          "titulo": "Aberystwyth, sept. 2024",
+          "url": "https://www.aber.ac.uk/en/news/archive/2024/09/title-275266-en.html"
+        }
+      ],
+      "num": "S278",
+      "fecha": "2026-12-15T19:00"
     }
   ]
 }
