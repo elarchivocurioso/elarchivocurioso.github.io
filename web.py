@@ -2164,8 +2164,18 @@ def leer_creditos(md: Path) -> dict:
     """Lee Automatizacion/creditos-largos/<num>.md: título, vídeo, texto y, por Short, sus imágenes
     (nombre, autor, licencia y enlace). Admite «autor (LICENCIA). URL» y «autor, LICENCIA (URL)»."""
     lineas = md.read_text(encoding="utf-8-sig").splitlines()
-    datos = {"num": md.stem.upper(), "titulo": "", "video": "", "texto": "", "grupos": []}
+    datos = {"num": md.stem.upper(), "titulo": "", "video": "", "texto": "", "grupos": [], "notas": []}
+    cabecera = ""   # «Imágenes (…):» sin «## »: el grupo empieza con su primera obra (formato de A034)
     for l in lineas:
+        if l.startswith("- ") and not datos["grupos"] and cabecera and re.search(r"CC|[Dd]ominio|Public domain", l):
+            datos["grupos"].append({"titulo": cabecera, "url": "", "imagenes": []})
+        if l.strip().endswith(":") and not l.startswith(("- ", "#")):
+            cabecera = l.strip().rstrip(":").strip()
+            if datos["grupos"] or (len(cabecera) < 80 and re.match(r"(Imágenes|Fotos|Música|Vídeos|Sonidos)\b", cabecera)):
+                continue
+        if l.strip() and datos["grupos"] and not l.startswith(("- ", "#")):
+            datos["notas"].append(l.strip())
+            continue
         if l.startswith("# "):
             datos["titulo"] = l[2:].split("·", 1)[-1].strip()
         elif l.startswith("Vídeo:"):
@@ -2181,11 +2191,11 @@ def leer_creditos(md: Path) -> dict:
             if url.count(")") > url.count("("):   # «autor, LICENCIA (URL)»: el último «)» no es de la URL
                 url = url[:-1]
             resto = (resto[:i] if i >= 0 else resto).strip().rstrip("(").strip().rstrip(".")
-            m = re.search(r"(?:,\s*|\s*\()((?:CC0|CC [A-Z-]+ [\d.]+(?: [a-z]{2})?|[Dd]ominio público)[^()]*?)\)?$", resto)
+            m = re.search(r"(?:,\s*|\s*\()((?:CC0|CC [A-Z-]+ [\d.]+(?: [a-z]{2})?|[Dd]ominio público|Public domain)[^()]*?)\)?$", resto)
             lic = m.group(1).strip() if m else ""
             autor = resto[:m.start()].strip() if m else resto
             datos["grupos"][-1]["imagenes"].append({"nombre": nombre.strip(), "autor": autor, "licencia": lic, "url": url})
-        elif l.strip() and not datos["grupos"] and not l.startswith("#") and not l.startswith("Vídeo:"):
+        elif l.strip() and not datos["grupos"] and not l.startswith(("#", "Vídeo:", "- ")):
             datos["texto"] += (" " if datos["texto"] else "") + l.strip()
     return datos
 
@@ -2205,11 +2215,12 @@ def pagina_creditos(d: dict, canal: dict) -> str:
     cuerpo = f"""<main class="ancho seccion lectura">
 <p class="nota"><a href="../index.html">Inicio</a> › Créditos de imágenes</p>
 <h1 style="font-size:clamp(28px,5vw,42px)">Créditos de las imágenes: {escape(d["titulo"])}</h1>
-<p class="bloque">{escape(d["texto"])}</p>
-<p class="nota">{total} imágenes con licencia Creative Commons, agrupadas por la parte del vídeo en la que salen. Cada
-nombre enlaza a la ficha original, con su autor y su licencia.</p>
+{f'<p class="bloque">{escape(d["texto"])}</p>' if d["texto"] else ""}
+<p class="nota">{total} imágenes y obras de otros autores. Cada nombre enlaza a la ficha original, con su autor y su
+licencia.</p>
 {video}
 {"".join(grupos)}
+{"".join(f'<p class="nota">{escape(n)}</p>' for n in d.get("notas", []))}
 </main>"""
     return pagina(f"Créditos de imágenes · {d['titulo']} · {canal['nombre']}", cuerpo, canal, raiz="../", ruta=ruta,
                   descripcion=f"Autor y licencia de las imágenes del vídeo «{d['titulo']}» de Folio 13.", indexar=False)
