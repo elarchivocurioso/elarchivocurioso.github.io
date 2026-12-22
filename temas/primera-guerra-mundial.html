@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Primera Guerra Mundial: historias reales con fuentes · Folio 13</title>
 <meta name="description" content="8 folios de Folio 13 sobre primera guerra mundial: historias reales que parecen inventadas, con fuentes.">
 <link rel="canonical" href="https://folio13.com/temas/primera-guerra-mundial.html">
@@ -141,7 +141,7 @@ header nav a:hover { color:#fff; }
 .seccion-cab .cuenta { color:var(--texto-3); font-size:15px; }
 .filtros { display:flex; gap:6px; flex-wrap:wrap; }
 .filtros button { font:500 12px 'IBM Plex Mono',monospace; cursor:pointer; padding:7px 14px; border-radius:999px; text-transform:uppercase; letter-spacing:.08em;
-  border:1px solid var(--borde-2); background:transparent; color:var(--texto-2); transition:all .2s; }
+  border:1px solid var(--borde-2); background:transparent; color:var(--texto-2); transition:color .2s, background-color .2s, border-color .2s, transform .2s cubic-bezier(.23,1,.32,1); }
 .filtros button:hover { border-color:#fff; color:#fff; }
 .filtros button.activo { background:#fff; color:#000; border-color:#fff; }
 
@@ -194,7 +194,7 @@ header nav a:hover { color:#fff; }
 .vacio { text-align:center; padding:40px 16px 80px; color:var(--texto-2); }
 .vacio .logo { --t:90px; margin:0 auto 18px; }
 .chips { display:flex; flex-wrap:wrap; gap:8px; }
-.chips a, .chips span { font-size:14px; color:var(--texto-2); text-decoration:none; padding:6px 13px; border:1px solid var(--borde-2); border-radius:999px; transition:all .2s; }
+.chips a, .chips span { font-size:14px; color:var(--texto-2); text-decoration:none; padding:6px 13px; border:1px solid var(--borde-2); border-radius:999px; transition:color .2s, background-color .2s, border-color .2s, transform .2s cubic-bezier(.23,1,.32,1); }
 .chips a:hover { color:#000; border-color:#fff; background:#fff; }
 .chips a small { color:var(--texto-3); }
 .chips a:hover small { color:#000; }
@@ -343,7 +343,7 @@ sup.nota-fuente a:hover { background:var(--rojo); color:#fff; }
 .quiz .pregunta { margin:18px 0 10px; font-size:18px; }
 .opciones { display:flex; gap:10px; flex-wrap:wrap; }
 .opciones button { font:600 12px 'IBM Plex Mono',monospace; letter-spacing:.06em; text-transform:uppercase; border:1px solid var(--borde-2); border-radius:999px;
-  padding:9px 16px; background:transparent; color:var(--texto); cursor:pointer; transition:all .2s; }
+  padding:9px 16px; background:transparent; color:var(--texto); cursor:pointer; transition:color .2s, background-color .2s, border-color .2s, transform .2s cubic-bezier(.23,1,.32,1); }
 .opciones button:hover { border-color:#fff; background:#fff; color:#000; }
 .opciones button[disabled] { cursor:default; opacity:.45; background:transparent; color:var(--texto); border-color:var(--borde-2); }
 .opciones button.elegida { opacity:1; border-color:var(--rojo); background:var(--rojo); color:#fff; }
@@ -370,18 +370,18 @@ sup.nota-fuente a:hover { background:var(--rojo); color:#fff; }
 .compartir p { margin-bottom:12px; color:var(--texto-2); }
 .compartir div { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; }
 .compartir a, .compartir button { font:500 12px 'IBM Plex Mono',monospace; text-transform:uppercase; letter-spacing:.06em; cursor:pointer; padding:8px 14px; border-radius:999px;
-  border:1px solid var(--borde-2); background:transparent; color:var(--texto); text-decoration:none; transition:all .2s; }
+  border:1px solid var(--borde-2); background:transparent; color:var(--texto); text-decoration:none; transition:color .2s, background-color .2s, border-color .2s, transform .2s cubic-bezier(.23,1,.32,1); }
 .compartir a:hover, .compartir button:hover { border-color:#fff; background:#fff; color:#000; }
 .navegacion { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:36px; }
 .navegacion a { display:block; padding:16px 18px; border:1px solid var(--borde); border-radius:var(--radio); text-decoration:none; color:var(--texto); font-size:17px;
-  font-family:'Playfair Display',serif; transition:all .3s; background:var(--tarjeta); }
+  font-family:'Playfair Display',serif; transition:color .3s, background-color .3s, border-color .3s, transform .3s cubic-bezier(.23,1,.32,1); background:var(--tarjeta); }
 .navegacion a small { display:block; color:var(--rojo); font-size:11px; margin-bottom:6px; font-family:'IBM Plex Mono',monospace; text-transform:uppercase; letter-spacing:.12em; }
 .navegacion a:hover { border-color:var(--rojo); transform:translateY(-2px); }
 .navegacion .sig { text-align:right; grid-column:2; }
 .relacionados { margin-top:36px; } .relacionados h2 { margin-bottom:12px; }
 .relacionados div { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
 .relacionados a { display:block; padding:16px 18px; border:1px solid var(--borde); border-radius:var(--radio); text-decoration:none; color:var(--texto); font-size:17px;
-  font-family:'Playfair Display',serif; transition:all .3s; background:var(--tarjeta); }
+  font-family:'Playfair Display',serif; transition:color .3s, background-color .3s, border-color .3s, transform .3s cubic-bezier(.23,1,.32,1); background:var(--tarjeta); }
 .relacionados a small { display:block; color:var(--rojo); font-size:11px; margin-bottom:6px; font-family:'IBM Plex Mono',monospace; text-transform:uppercase; letter-spacing:.12em; }
 .relacionados a:hover { border-color:var(--rojo); transform:translateY(-2px); }
 @media (max-width:760px) { .relacionados div { grid-template-columns:1fr; } }
@@ -538,6 +538,13 @@ body:has(.hist) .oscuridad { display:none; }
   .con-js .aparece { opacity:1; transform:none; transition:none; }
   .ojos, .ojos i { animation:none; opacity:0; } .oscuridad { display:none; }
 }
+/* Móvil (22/12, reglas de Compartido/skills-diseno/RESUMEN.md): sin destello gris al tocar, sin retardo del toque
+   y el botón se encoge un poco al pulsarlo. */
+html { -webkit-tap-highlight-color:transparent; }
+a, button, summary { touch-action:manipulation; }
+.boton { transition:transform 160ms cubic-bezier(.23,1,.32,1), background-color .2s, border-color .2s, color .2s; }
+.boton:active { transform:scale(.97); }
+@media (prefers-reduced-motion: reduce) { .boton, .boton:active { transition:none; transform:none; } }
 
 /* Navidad: solo con la clase .navidad en <html>, que pone el navegador en temporada */
 .cinta-navidad, .deco-navidad { display:none; }
