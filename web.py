@@ -2192,6 +2192,7 @@ def leer_creditos(md: Path) -> dict:
             datos["grupos"].append({"titulo": (m.group(1) if m else l[3:]).strip(), "url": m.group(2) if m else "",
                                     "imagenes": []})
         elif l.startswith("- ") and datos["grupos"]:
+            l = re.sub(r"\s*\(licencia: https?://\S+\)\s*$", "", l)   # A036: «(URL) (licencia: URL)»
             nombre, _, resto = l[2:].partition(": ")
             i = resto.find("http")
             url = resto[i:].strip().rstrip(".") if i >= 0 else ""
