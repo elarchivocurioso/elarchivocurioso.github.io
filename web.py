@@ -2203,6 +2203,8 @@ def leer_creditos(md: Path) -> dict:
             lic = m.group(1).strip() if m else ""
             autor = resto[:m.start()].strip() if m else resto
             datos["grupos"][-1]["imagenes"].append({"nombre": nombre.strip(), "autor": autor, "licencia": lic, "url": url})
+        elif l.startswith("- ") and not datos["grupos"] and cabecera:   # «- dibujos propios…» sin licencia: nota
+            datos["notas"].append(l[2:].strip().rstrip(".") + ".")
         elif l.strip() and not datos["grupos"] and not l.startswith(("#", "Vídeo:", "- ")):
             datos["texto"] += (" " if datos["texto"] else "") + l.strip()
     return datos
