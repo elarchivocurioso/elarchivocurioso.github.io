@@ -2187,6 +2187,8 @@ def leer_creditos(md: Path) -> dict:
             datos["titulo"] = l[2:].split("·", 1)[-1].strip()
         elif l.startswith("Vídeo:"):
             datos["video"] = l.split(":", 1)[1].strip()
+            if "PENDIENTE" in datos["video"].upper():   # A039: sin id todavía → sin botón
+                datos["video"] = ""
         elif l.startswith("## "):
             m = re.match(r"## (.+?)\s*\((https?://\S+)\)\s*$", l)
             datos["grupos"].append({"titulo": (m.group(1) if m else l[3:]).strip(), "url": m.group(2) if m else "",
@@ -2199,7 +2201,7 @@ def leer_creditos(md: Path) -> dict:
             if url.count(")") > url.count("("):   # «autor, LICENCIA (URL)»: el último «)» no es de la URL
                 url = url[:-1]
             resto = (resto[:i] if i >= 0 else resto).strip().rstrip("(").strip().rstrip(".")
-            m = re.search(r"(?:,\s*|\s*\()((?:CC0|CC [A-Z-]+ [\d.]+(?: [a-z]{2})?|[Dd]ominio público|Public domain)[^()]*?)\)?$", resto)
+            m = re.search(r"(?:,\s*|\s*\()((?:CC0|CC [A-Z-]+ [\d.]+(?: [a-z]{2})?|[Dd]ominio público|Public domain)[^()]*?(?:\([^()]*\))?)\)?$", resto)
             lic = m.group(1).strip() if m else ""
             autor = resto[:m.start()].strip() if m else resto
             datos["grupos"][-1]["imagenes"].append({"nombre": nombre.strip(), "autor": autor, "licencia": lic, "url": url})
