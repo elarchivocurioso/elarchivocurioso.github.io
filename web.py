@@ -2178,6 +2178,8 @@ def leer_creditos(md: Path) -> dict:
             datos["grupos"].append({"titulo": cabecera, "url": "", "imagenes": []})
         if l.strip().endswith(":") and not l.startswith(("- ", "#")):
             cabecera = l.strip().rstrip(":").strip()
+            if datos["grupos"] and cabecera == "Música" and any(g["imagenes"] for g in datos["grupos"]):
+                datos["grupos"].append({"titulo": "Música", "url": "", "imagenes": []})   # A040: «Música:» aparte
             if datos["grupos"] or (len(cabecera) < 80 and re.match(r"(Imágenes|Fotos|Música|Vídeos|Sonidos)\b", cabecera)):
                 continue
         if l.strip() and datos["grupos"] and not l.startswith(("- ", "#")):
@@ -2196,7 +2198,7 @@ def leer_creditos(md: Path) -> dict:
         elif l.startswith("- ") and datos["grupos"]:
             l = re.sub(r"\s*\(licencia: https?://\S+\)\s*$", "", l)   # A036: «(URL) (licencia: URL)»
             nombre, _, resto = l[2:].partition(": ")
-            i = resto.find("http")
+            i = resto.rfind("http")   # la última: A040 «autor (per http://…) (Public domain). URL»
             url = resto[i:].strip().rstrip(".") if i >= 0 else ""
             if url.count(")") > url.count("("):   # «autor, LICENCIA (URL)»: el último «)» no es de la URL
                 url = url[:-1]
