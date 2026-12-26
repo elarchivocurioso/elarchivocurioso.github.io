@@ -3540,8 +3540,38 @@ def avisar_buscadores() -> None:
         print(f"AVISO: no se pudo avisar a los buscadores: {ex}")
 
 
+def con_cerrojo(funcion) -> None:
+    """Una sola generación a la vez. El 26/12 a las 04:09, un «generar» a mano y el «publicar» de sincronizar_web.pyw
+    se pisaron al borrar temas/ y se subieron 54 páginas borradas. Si otra está en marcha, espera (hasta 10 min);
+    un cerrojo de más de 20 min se da por abandonado. Va fuera del repositorio para que git no lo vea."""
+    import tempfile
+    import time
+    cerrojo = Path(tempfile.gettempdir()) / "folio13-web.lock"
+    limite = time.time() + 600
+    while True:
+        try:
+            fd = os.open(cerrojo, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+            os.write(fd, f"{os.getpid()} {datetime.now():%Y-%m-%d %H:%M:%S}".encode())
+            os.close(fd)
+            break
+        except FileExistsError:
+            try:
+                if time.time() - cerrojo.stat().st_mtime > 1200:
+                    cerrojo.unlink(missing_ok=True)
+                    continue
+            except FileNotFoundError:
+                continue
+            if time.time() > limite:
+                sys.exit(f"Otra generación de la web lleva más de 10 min en marcha ({cerrojo}). No se hace nada.")
+            time.sleep(5)
+    try:
+        funcion()
+    finally:
+        cerrojo.unlink(missing_ok=True)
+
+
 if __name__ == "__main__":
     comandos = {"generar": generar, "publicar": publicar}
     if len(sys.argv) != 2 or sys.argv[1] not in comandos:
         sys.exit("Uso: python web.py generar | publicar")
-    comandos[sys.argv[1]]()
+    con_cerrojo(comandos[sys.argv[1]])
