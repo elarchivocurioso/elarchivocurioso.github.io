@@ -2193,9 +2193,9 @@ def leer_creditos(md: Path) -> dict:
              "cambios_fotos": ""}
     cabecera = ""   # «Imágenes (…):» sin «## »: el grupo empieza con su primera obra (formato de A034)
     for l in lineas:
-        # 26/12 (VP y MAIN Folio): «Cambios en las fotos: …» en una línea suelta → se pone tras la licencia de cada
-        # foto CC BY o CC BY-SA que no traiga sus propios cambios. No sale como texto aparte.
-        mcf = re.match(r"\s*Cambios en las fotos:\s*(.+?)\s*$", l)
+        # 26/12 (VP y MAIN Folio): «Cambios en todas las fotos: …» en una línea suelta → sale una vez, encima de la
+        # lista. Lo propio de una foto va en su línea: «- nombre: autor (CC BY-SA 4.0). Cambios: … URL».
+        mcf = re.match(r"\s*Cambios en (?:todas )?las fotos:\s*(.+?)\s*$", l)
         if mcf:
             datos["cambios_fotos"] = mcf.group(1).rstrip(".")
             continue
@@ -2235,6 +2235,10 @@ def leer_creditos(md: Path) -> dict:
             if mc:
                 cambios = (mc.group(2) or "").strip().rstrip(".")
                 resto = resto[:mc.start()].strip().rstrip(".") + ", " + mc.group(1)
+            mp = re.search(r"\.?\s*Cambios:\s*(.+)$", resto)
+            if mp and not cambios:
+                cambios = mp.group(1).strip().rstrip(".")
+                resto = resto[:mp.start()].strip().rstrip(".")
             m = re.search(r"(?:,\s*|\s*\()((?:CC0|CC [A-Z-]+ [\d.]+(?: [a-z]{2})?|[Dd]ominio público|Public domain)[^()]*?(?:\([^()]*\))?)\)?$", resto)
             lic = m.group(1).strip() if m else ""
             autor = resto[:m.start()].strip() if m else resto
@@ -2251,10 +2255,6 @@ def pagina_creditos(d: dict, canal: dict) -> str:
     ruta = f"creditos/{d['num'].lower()}.html"
     grupos = []
     for g in d["grupos"]:
-        if d.get("cambios_fotos"):
-            for i in g["imagenes"]:
-                if not i.get("cambios") and i["licencia"].startswith("CC BY") and i["nombre"] != "Música":
-                    i["cambios"] = d["cambios_fotos"]
         items = "".join(
             f'<li><a href="{escape(i["url"])}" rel="noopener">{escape(i["nombre"])}</a>, de {escape(i["autor"] or "autor desconocido")}'
             + (f' · {licencia_enlace(i["licencia"])}' if i["licencia"] else "")
@@ -2270,6 +2270,7 @@ def pagina_creditos(d: dict, canal: dict) -> str:
 {f'<p class="bloque">{escape(d["texto"])}</p>' if d["texto"] else ""}
 <p class="nota">{total} imágenes y obras de otros autores. Cada nombre enlaza a la ficha original, con su autor y su
 licencia.</p>
+{f'<p class="nota"><b>Cambios en todas las fotos:</b> {escape(d["cambios_fotos"])}. Si una foto tiene algún cambio más, va junto a ella.</p>' if d.get("cambios_fotos") else ""}
 {video}
 {"".join(grupos)}
 {"".join(f'<p class="nota">{escape(n)}</p>' for n in d.get("notas", []))}
