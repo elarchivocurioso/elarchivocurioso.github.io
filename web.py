@@ -2189,9 +2189,16 @@ def leer_creditos(md: Path) -> dict:
     """Lee Automatizacion/creditos-largos/<num>.md: título, vídeo, texto y, por Short, sus imágenes
     (nombre, autor, licencia y enlace). Admite «autor (LICENCIA). URL» y «autor, LICENCIA (URL)»."""
     lineas = md.read_text(encoding="utf-8-sig").splitlines()
-    datos = {"num": md.stem.upper(), "titulo": "", "video": "", "texto": "", "grupos": [], "notas": []}
+    datos = {"num": md.stem.upper(), "titulo": "", "video": "", "texto": "", "grupos": [], "notas": [],
+             "cambios_fotos": ""}
     cabecera = ""   # «Imágenes (…):» sin «## »: el grupo empieza con su primera obra (formato de A034)
     for l in lineas:
+        # 26/12 (VP y MAIN Folio): «Cambios en las fotos: …» en una línea suelta → se pone tras la licencia de cada
+        # foto CC BY o CC BY-SA que no traiga sus propios cambios. No sale como texto aparte.
+        mcf = re.match(r"\s*Cambios en las fotos:\s*(.+?)\s*$", l)
+        if mcf:
+            datos["cambios_fotos"] = mcf.group(1).rstrip(".")
+            continue
         if l.startswith("- ") and not datos["grupos"] and cabecera and re.search(r"CC|[Dd]ominio|Public domain", l):
             datos["grupos"].append({"titulo": cabecera, "url": "", "imagenes": []})
         if l.strip().endswith(":") and not l.startswith(("- ", "#")):
@@ -2244,6 +2251,10 @@ def pagina_creditos(d: dict, canal: dict) -> str:
     ruta = f"creditos/{d['num'].lower()}.html"
     grupos = []
     for g in d["grupos"]:
+        if d.get("cambios_fotos"):
+            for i in g["imagenes"]:
+                if not i.get("cambios") and i["licencia"].startswith("CC BY") and i["nombre"] != "Música":
+                    i["cambios"] = d["cambios_fotos"]
         items = "".join(
             f'<li><a href="{escape(i["url"])}" rel="noopener">{escape(i["nombre"])}</a>, de {escape(i["autor"] or "autor desconocido")}'
             + (f' · {licencia_enlace(i["licencia"])}' if i["licencia"] else "")
