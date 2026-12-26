@@ -1791,9 +1791,18 @@ def creditos_imagenes(e: dict) -> str:
     lineas = [l.strip() for l in archivos[-1].read_text(encoding="utf-8").splitlines() if l.strip()]
 
     def con_enlaces(texto: str) -> str:
-        partes = re.split(r"(https?://[^\s)]+)", texto)
-        return "".join(f'<a href="{escape(x)}" rel="noopener">Commons</a>' if x.startswith("http") else escape(x)
-                       for x in partes)
+        # URL con paréntesis equilibrados (File:Gnossienne_3_(Satie).ogg): un «)» suelto o el punto final no son de ella.
+        # Las licencias CC del texto enlazan a su ficha (26/12, MAIN Folio: La Pianista es CC BY-SA 3.0).
+        partes = re.split(r"(https?://(?:[^\s()]|\([^\s()]*\))+)", texto)
+        trozos = []
+        for x in partes:
+            if x.startswith("http"):
+                url = x.rstrip(".,;")
+                trozos.append(f'<a href="{escape(url)}" rel="noopener">Commons</a>' + escape(x[len(url):]))
+            else:
+                trozos.append(re.sub(r"CC BY(?:-NC)?(?:-SA|-ND)? \d\.\d(?: [a-z]{2}(?=[).,;]|$))?",
+                                     lambda m: licencia_enlace(m.group(0)), escape(x)))
+        return "".join(trozos)
 
     items = "".join(f"<li>{con_enlaces(l[2:])}</li>" if l.startswith("- ") else f"<li><b>{escape(l)}</b></li>"
                     for l in lineas)
@@ -2163,7 +2172,8 @@ def licencia_enlace(lic: str) -> str:
     m = re.fullmatch(r"CC (BY(?:-NC)?(?:-SA|-ND)?) (\d\.\d)(?: ([a-z]{2}))?", lic.strip())
     if not m:
         return escape(lic)
-    url = f"https://creativecommons.org/licenses/{m.group(1).lower()}/{m.group(2)}/" + (f"{m.group(3)}/" if m.group(3) else "")
+    url = (f"https://creativecommons.org/licenses/{m.group(1).lower()}/{m.group(2)}/" + (f"{m.group(3)}/" if m.group(3) else "")
+           + "deed.es")
     return f'<a href="{url}" rel="noopener license">{escape(lic)}</a>'
 
 
