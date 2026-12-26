@@ -1798,6 +1798,14 @@ def creditos_imagenes(e: dict) -> str:
         for x in partes:
             if x.startswith("http"):
                 url = x.rstrip(".,;")
+                if "creativecommons.org/" in url:
+                    # «Licencia CC BY-SA 3.0: https://creativecommons…»: la licencia ya va enlazada justo antes
+                    if trozos and trozos[-1].rstrip(" :").endswith("</a>"):
+                        trozos[-1] = trozos[-1].rstrip(" :")
+                        trozos.append(escape(x[len(url):]))
+                    else:
+                        trozos.append(f'<a href="{escape(url)}" rel="noopener license">licencia</a>' + escape(x[len(url):]))
+                    continue
                 trozos.append(f'<a href="{escape(url)}" rel="noopener">Commons</a>' + escape(x[len(url):]))
             else:
                 trozos.append(re.sub(r"CC BY(?:-NC)?(?:-SA|-ND)? \d\.\d(?: [a-z]{2}(?=[).,;]|$))?",
@@ -2213,10 +2221,18 @@ def leer_creditos(md: Path) -> dict:
             if url.count(")") > url.count("("):   # «autor, LICENCIA (URL)»: el último «)» no es de la URL
                 url = url[:-1]
             resto = (resto[:i] if i >= 0 else resto).strip().rstrip("(").strip().rstrip(".")
+            # 26/12, La Pianista: «… (Wikimedia Commons). Licencia CC BY-SA 3.0: https://creativecommons…. Recortada, …»
+            cambios = ""
+            mc = re.search(r"\.?\s*Licencia (CC [A-Z-]+ [\d.]+(?: [a-z]{2})?):\s*https?://creativecommons\.org/\S*?\.?"
+                           r"(?:\s+(.*))?$", resto)
+            if mc:
+                cambios = (mc.group(2) or "").strip().rstrip(".")
+                resto = resto[:mc.start()].strip().rstrip(".") + ", " + mc.group(1)
             m = re.search(r"(?:,\s*|\s*\()((?:CC0|CC [A-Z-]+ [\d.]+(?: [a-z]{2})?|[Dd]ominio público|Public domain)[^()]*?(?:\([^()]*\))?)\)?$", resto)
             lic = m.group(1).strip() if m else ""
             autor = resto[:m.start()].strip() if m else resto
-            datos["grupos"][-1]["imagenes"].append({"nombre": nombre.strip(), "autor": autor, "licencia": lic, "url": url})
+            datos["grupos"][-1]["imagenes"].append({"nombre": nombre.strip(), "autor": autor, "licencia": lic, "url": url,
+                                                 "cambios": cambios})
         elif l.startswith("- ") and not datos["grupos"] and cabecera:   # «- dibujos propios…» sin licencia: nota
             datos["notas"].append(l[2:].strip().rstrip(".") + ".")
         elif l.strip() and not datos["grupos"] and not l.startswith(("#", "Vídeo:", "- ")):
@@ -2230,7 +2246,8 @@ def pagina_creditos(d: dict, canal: dict) -> str:
     for g in d["grupos"]:
         items = "".join(
             f'<li><a href="{escape(i["url"])}" rel="noopener">{escape(i["nombre"])}</a>, de {escape(i["autor"] or "autor desconocido")}'
-            + (f' · {licencia_enlace(i["licencia"])}' if i["licencia"] else "") + "</li>" for i in g["imagenes"])
+            + (f' · {licencia_enlace(i["licencia"])}' if i["licencia"] else "")
+            + (f' · {escape(i["cambios"])}.' if i.get("cambios") else "") + "</li>" for i in g["imagenes"])
         cab = (f'<a href="{escape(g["url"])}" rel="noopener">{escape(g["titulo"])}</a>' if g["url"] else escape(g["titulo"]))
         grupos.append(f'<h2 style="font-size:20px; margin:30px 0 10px">{cab}</h2><ul class="fuentes">{items}</ul>')
     total = sum(len(g["imagenes"]) for g in d["grupos"])
