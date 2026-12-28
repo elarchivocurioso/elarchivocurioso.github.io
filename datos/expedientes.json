@@ -14645,7 +14645,41 @@
       "tipo": "short",
       "titulo": "Una novela de Agatha Christie salvó a una niña",
       "fecha": "2026-12-27T13:00",
-      "num": "S354"
+      "num": "S354",
+      "epoca": "1977",
+      "lugar": "Londres",
+      "tematica": "mitos",
+      "resumen": "En 1977, en Londres, una niña estaba muy enferma y nadie sabía qué tenía. Una enfermera que leía «El misterio de Pale Horse», de Agatha Christie, reconoció los síntomas del talio.",
+      "curiosidades": [
+        "El talio venía de un veneno para cucarachas.",
+        "La niña se salvó; las fuentes no coinciden en cuánto tardó en recuperarse.",
+        "Christie conocía bien los venenos: en la Primera Guerra Mundial trabajó en la farmacia de un hospital.",
+        "En 1917 aprobó el examen de ayudante de farmacia."
+      ],
+      "etiquetas": [
+        "Agatha Christie",
+        "Historia de la medicina",
+        "Londres"
+      ],
+      "titulo_seo": "Agatha Christie y el talio: la novela que salvó a una niña en Londres en 1977",
+      "fuentes": [
+        {
+          "titulo": "Web oficial de Agatha Christie, «The Pale Horse»",
+          "url": "https://www.agathachristie.com/stories/the-pale-horse"
+        },
+        {
+          "titulo": "Hektoen International, «Agatha Christie's poisons»",
+          "url": "https://hekint.org/2023/12/28/agatha-christies-poisons-better-dying-through-chemistry/"
+        },
+        {
+          "titulo": "James Le Fanu, «Murder most sophisticated»",
+          "url": "https://www.jameslefanu.com/psychology-murder-most-sophisticated.html"
+        },
+        {
+          "titulo": "Web oficial de Agatha Christie, su biografía",
+          "url": "https://www.agathachristie.com/en/about-christie"
+        }
+      ]
     }
   ]
 }
