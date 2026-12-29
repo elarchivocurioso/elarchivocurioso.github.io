@@ -2591,6 +2591,108 @@ GUIAS_DIR = WEB.parent / "Guiones" / "web"
 PAGINA_LIBROS = "libros.html"
 
 
+# Páginas «pregunta con respuesta» (VP, 29/12/2026: «para que nuestra web la conozca gente»). Una por archivo en
+# Web/datos/preguntas/<ruta>.md, con este formato (solo lo que haya revisado MAIN; aquí no se añade ningún dato):
+#   # La pregunta, tal como la busca la gente                    → h1
+#   titulo_seo: … · descripcion: … · ruta: x.html · fecha: AAAA-MM-DD · revisado: quién y cuándo
+#   respuesta: la respuesta corta (va arriba, en un recuadro)
+#   ## Apartado + párrafos con [texto](url) y *cursiva*
+#   ![alt](img/preguntas/x.jpg "pie con crédito y licencia|URL de la ficha")
+#   ## Documentado, discutido o leyenda  («- ✅/⚠️/❌ Tipo: texto»)
+#   ## Folios relacionados               («- ruta.html — título»; solo se enlazan si la página existe)
+PREGUNTAS_DIR = WEB / "datos" / "preguntas"
+
+
+def md_linea(texto: str) -> str:
+    """Escapa y convierte [texto](url) y *cursiva* (lo único que usan las páginas de preguntas)."""
+    partes, ultimo = [], 0
+    for m in re.finditer(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", texto):
+        partes.append(escape(texto[ultimo:m.start()]))
+        partes.append(f'<a href="{escape(m.group(2))}" rel="noopener">{escape(m.group(1))}</a>')
+        ultimo = m.end()
+    partes.append(escape(texto[ultimo:]))
+    return re.sub(r"\*([^*]+)\*", r"<i>\1</i>", "".join(partes))
+
+
+def leer_preguntas() -> list[dict]:
+    salida = []
+    for md in sorted(PREGUNTAS_DIR.glob("*.md")) if PREGUNTAS_DIR.exists() else []:
+        q = {"h1": "", "titulo_seo": "", "descripcion": "", "ruta": "", "fecha": "", "revisado": "", "respuesta": "",
+             "bloques": [], "semaforo": [], "relacionados": []}
+        apartado = None
+        for linea in md.read_text(encoding="utf-8").splitlines():
+            l = linea.strip()
+            if not l:
+                continue
+            if l.startswith("# "):
+                q["h1"] = l[2:].strip()
+            elif l.startswith("## "):
+                apartado = l[3:].strip()
+                if apartado.lower().startswith(("documentado", "folios relacionados")):
+                    continue
+                q["bloques"].append(("h2", apartado))
+            elif apartado is None and re.match(r"^(titulo_seo|descripcion|ruta|fecha|revisado|respuesta):", l):
+                k, v = l.split(":", 1)
+                q[k] = v.strip()
+            elif apartado and apartado.lower().startswith("documentado") and l.startswith("- "):
+                m = re.match(r"-\s*(✅|⚠️|⚠|❌)\s*(Documentado|Discutido|Leyenda|Falso|No es cierto)\s*:\s*(.+)", l)
+                if m:
+                    q["semaforo"].append((m.group(1), m.group(2), m.group(3)))
+            elif apartado and apartado.lower().startswith("folios relacionados") and l.startswith("- "):
+                ruta, _, titulo = l[2:].partition(" — ")
+                q["relacionados"].append((ruta.strip(), titulo.strip()))
+            elif l.startswith("!["):
+                m = re.match(r'!\[([^\]]*)\]\(([^)\s]+)\s+"([^"|]*)\|?([^"]*)"\)', l)
+                if m:
+                    q["bloques"].append(("img", m.groups()))
+            else:
+                q["bloques"].append(("p", l))
+        if q["h1"] and q["ruta"] and q["respuesta"]:
+            salida.append(q)
+    return salida
+
+
+def pagina_pregunta(q: dict, canal: dict) -> str:
+    cuerpo_art, imagen = "", ""
+    for tipo, valor in q["bloques"]:
+        if tipo == "h2":
+            cuerpo_art += f"<h2>{escape(valor)}</h2>"
+        elif tipo == "p":
+            cuerpo_art += f"<p>{md_linea(valor)}</p>"
+        else:
+            alt, src, pie, ficha = valor
+            imagen = imagen or src
+            pie_html = escape(pie) + (f' <a href="{escape(ficha)}" rel="noopener">Ficha de la imagen</a>' if ficha else "")
+            cuerpo_art += (f'<figure style="margin:22px 0"><img src="{escape(src)}" alt="{escape(alt)}" loading="lazy" '
+                           f'style="width:100%;height:auto;border-radius:6px"><figcaption class="nota">{pie_html}</figcaption></figure>')
+    semaforo = ""
+    if q["semaforo"]:
+        semaforo = ('<div class="bloque"><h2>Documentado, discutido o leyenda</h2><ul>'
+                    + "".join(f"<li>{icono} <b>{escape(tipo)}:</b> {md_linea(t)}</li>" for icono, tipo, t in q["semaforo"])
+                    + "</ul></div>")
+    rel = [(r, t) for r, t in q["relacionados"] if (SALIDA / r).exists()]
+    relacionados = ('<div class="bloque"><h2>Folios relacionados</h2><ul>'
+                    + "".join(f'<li><a href="{escape(r)}">{escape(t)}</a></li>' for r, t in rel) + "</ul></div>") if rel else ""
+    fecha = f"Publicado el {fecha_larga(q['fecha'])}." if q["fecha"] else ""
+    cuerpo = f"""<main class="ancho seccion lectura" style="max-width:860px">
+<div class="miga mono"><a href="index.html">Blog</a> · Preguntas</div>
+<h1 style="font-size:clamp(34px,6vw,58px); line-height:1.04; margin:14px 0 14px">{escape(q["h1"])}</h1>
+<div class="bloque" style="border-left:4px solid #b3261e;padding:12px 16px"><p style="margin:0"><b>Respuesta corta:</b> {md_linea(q["respuesta"])}</p></div>
+<div class="articulo">{cuerpo_art}</div>
+{semaforo}
+{relacionados}
+<p class="nota" style="margin-top:28px">{fecha} Cada dato lleva su fuente enlazada. Si ves un error, <a href="acerca.html">cuéntanoslo</a>.</p>
+</main>"""
+    jsonld = {"@context": "https://schema.org", "@type": "Article", "headline": q["h1"][:110],
+              "description": q["descripcion"], "url": f"{URL}/{q['ruta']}", "inLanguage": "es",
+              **({"datePublished": q["fecha"]} if q["fecha"] else {}),
+              **({"image": f"{URL}/{imagen}"} if imagen else {}),
+              "author": {"@type": "Organization", "name": MARCA, "url": f"{URL}/"},
+              "publisher": {"@type": "Organization", "name": MARCA, "logo": f"{URL}/logo.png"}}
+    return pagina(q["titulo_seo"] or f"{q['h1']} · {MARCA}", cuerpo, canal, ruta=q["ruta"], tipo_og="article",
+                  descripcion=q["descripcion"] or q["respuesta"], jsonld=jsonld, imagen=imagen or "compartir.png")
+
+
 def leer_guias() -> list[dict]:
     guias = []
     for md in sorted(GUIAS_DIR.glob("libros-*.md")) if GUIAS_DIR.exists() else []:
@@ -3321,6 +3423,9 @@ def generar() -> int:
         (dir_lectores / f"{h['slug']}.html").write_text(pagina_lector(h, canal), encoding="utf-8")
     (dir_lectores / "index.html").write_text(pagina_lectores(canal, historias), encoding="utf-8")
     (SALIDA / PAGINA_CUENTA).write_text(pagina_cuenta(canal, historias), encoding="utf-8")
+    preguntas = leer_preguntas()
+    for q in preguntas:
+        (SALIDA / q["ruta"]).write_text(pagina_pregunta(q, canal), encoding="utf-8")
     guias = leer_guias() if canal.get("amazon_tag") else []
     for g in guias:
         (SALIDA / g["ruta"]).write_text(pagina_guia(g, visibles, canal), encoding="utf-8")
@@ -3409,6 +3514,7 @@ def generar() -> int:
     if canal.get("amazon_tag"):
         entradas.append((f"{URL}/{PAGINA_LIBROS}", hoy))
         entradas += [(f"{URL}/{g['ruta']}", hoy) for g in guias]
+    entradas += [(f"{URL}/{q['ruta']}", hoy) for q in preguntas]
     if historias:   # la sección no se anuncia mientras esté vacía
         entradas.append((f"{URL}/{LECTORES}/", historias[0]["fecha"][:10]))
         entradas += [(f"{URL}/{LECTORES}/{h['slug']}.html", h["fecha"][:10]) for h in historias]
