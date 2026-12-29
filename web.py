@@ -2677,7 +2677,7 @@ def pagina_pregunta(q: dict, canal: dict) -> str:
     cuerpo = f"""<main class="ancho seccion lectura" style="max-width:860px">
 <div class="miga mono"><a href="index.html">Blog</a> · Preguntas</div>
 <h1 style="font-size:clamp(34px,6vw,58px); line-height:1.04; margin:14px 0 14px">{escape(q["h1"])}</h1>
-<div class="bloque" style="border-left:4px solid #b3261e;padding:12px 16px"><p style="margin:0"><b>Respuesta corta:</b> {md_linea(q["respuesta"])}</p></div>
+<div class="respuesta-corta" style="background:#1c1714;color:#f3ead8;padding:14px 18px;border-left-width:4px"><b>La respuesta corta</b>{md_linea(q["respuesta"])}</div>
 <div class="articulo">{cuerpo_art}</div>
 {semaforo}
 {relacionados}
