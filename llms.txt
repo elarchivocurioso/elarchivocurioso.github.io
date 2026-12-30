@@ -19,6 +19,7 @@ Folio 13 (antes El Archivo Curioso) es una web en español de historias reales q
 
 ## Folios
 
+- [Leonardo da Vinci escribía al revés](https://folio13.com/expedientes/leonardo-da-vinci-escribia-al-reves.html): 
 - [En 1890 llegaron a Inglaterra 180.000 gatos momificados](https://folio13.com/expedientes/en-1890-llegaron-a-inglaterra-180-000-gatos-momificados.html): 
 - [El primer belén no tenía figuras](https://folio13.com/expedientes/el-primer-belen-no-tenia-figuras.html): 
 - [Este mapa de 1513 copia un mapa perdido de Colón](https://folio13.com/expedientes/este-mapa-de-1513-copia-un-mapa-perdido-de-colon.html): 
